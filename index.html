@@ -1,513 +1,77 @@
-
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لغت‌نامه تاتی الموتی | مرجع واژگان گویشی</title>
-    <meta name="description" content="دانلود لغت‌نامه جامع تاتی الموتی. مرجع کامل واژگان، اصطلاحات قدیمی و گویش تاتی منطقه الموت قزوین.">
-    <meta name="keywords" content="تاتی, الموت, لغت‌نامه الموت, گویش تاتی, زبان تاتی, واژه‌نامه محلی, فرهنگ لغت قزوین, اصطلاحات تاتی">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root{
-            --ink:#1f2a24;
-            --ink-soft:#4a5a52;
-            --paper:#fbf8f3;
-            --paper-2:#ffffff;
-            --line:#e6ded2;
-            --forest:#1f5c46;
-            --forest-2:#2f7d5f;
-            --clay:#b4552d;
-            --clay-2:#d97742;
-            --gold:#c99a3f;
-            --shadow-sm:0 1px 2px rgba(31,42,36,.06), 0 2px 8px rgba(31,42,36,.05);
-            --shadow-md:0 4px 10px rgba(31,42,36,.07), 0 12px 28px rgba(31,42,36,.08);
-            --shadow-lg:0 18px 45px rgba(31,42,36,.16);
-            --radius:18px;
-        }
-        * { box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; }
-        body {
-            user-select: none; -webkit-user-select: none;
-            font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-            background:
-                radial-gradient(900px 420px at 100% -8%, rgba(47,125,95,.13), transparent 62%),
-                radial-gradient(760px 380px at 0% 4%, rgba(180,85,45,.10), transparent 60%),
-                linear-gradient(180deg, #fdfbf7 0%, var(--paper) 55%, #f6f1e8 100%);
-            background-attachment: fixed;
-            min-height: 100vh; color: var(--ink); margin: 0;
-            padding: 18px 12px; padding-bottom: 100px; text-align: center;
-            line-height: 1.7;
-        }
-        /* ---------- سربرگ ---------- */
-        .site-head { max-width: 760px; margin: 0 auto 16px auto; }
-        h1 {
-            color: var(--forest); margin: 6px 0 4px 0; font-size: 27px; font-weight: 800;
-            letter-spacing: -.4px; line-height: 1.4;
-        }
-        h1::after{
-            content:""; display:block; width:64px; height:3px; margin:10px auto 0 auto; border-radius:3px;
-            background:linear-gradient(90deg, var(--clay), var(--gold), var(--forest-2));
-        }
-        #author {
-            font-size: 14px; font-weight: 700; color: var(--clay);
-            margin: 12px 0 4px 0; background: rgba(180,85,45,.09);
-            display: inline-block; padding: 5px 16px; border-radius: 999px;
-            border: 1px solid rgba(180,85,45,.18);
-        }
-        /* ---------- کارت واژه روز ---------- */
-        .random-card-wrapper {
-            position: relative; overflow: hidden;
-            max-width: 460px; margin: 16px auto 18px auto;
-            background: linear-gradient(140deg, #1c4d3c 0%, #2f7d5f 55%, #3f9273 100%);
-            color: #fff; border-radius: var(--radius); padding: 18px 18px 16px 18px;
-            box-shadow: var(--shadow-md); text-align: center;
-        }
-        .random-card-wrapper::before{
-            content:""; position:absolute; inset:-40% -20% auto auto; width:220px; height:220px;
-            background:radial-gradient(circle, rgba(201,154,63,.35), transparent 65%); pointer-events:none;
-        }
-        .random-card-wrapper::after{
-            content:""; position:absolute; inset:auto auto -60px -50px; width:180px; height:180px;
-            background:radial-gradient(circle, rgba(255,255,255,.14), transparent 65%); pointer-events:none;
-        }
-        .random-card-title {
-            position: relative; font-size: 12px; color: #d7f0e3; font-weight: 700;
-            margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
-            letter-spacing: .2px;
-        }
-        .random-card-word {
-            position: relative; font-size: 25px; font-weight: 800; color: #fff;
-            margin-bottom: 6px; text-shadow: 0 2px 10px rgba(0,0,0,.18); line-height: 1.5;
-        }
-        .random-card-meaning {
-            position: relative; font-size: 15px; color: #eaf7f0; margin-bottom: 14px; line-height: 1.75;
-        }
-        .random-card-actions { position: relative; display: flex; gap: 8px; justify-content: center; }
-        .random-btn {
-            background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.32); color: #fff;
-            padding: 8px 16px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
-            font-family: inherit; font-weight: 700; transition: all .2s ease; backdrop-filter: blur(4px);
-        }
-        .random-btn:hover { background: rgba(255,255,255,.24); }
-        .random-btn:active { background: rgba(255,255,255,.34); transform: scale(.96); }
-        /* ---------- نوار جستجو ---------- */
-        .sticky-header {
-            position: sticky; top: 0; z-index: 1000;
-            background: rgba(251,248,243,.88); backdrop-filter: blur(12px) saturate(1.2);
-            padding: 10px 0 8px 0; margin-bottom: 4px;
-            border-bottom: 1px solid rgba(230,222,210,.7);
-        }
-        #search-input {
-            width: 95%; max-width: 460px; padding: 14px 20px; margin-bottom: 8px;
-            border: 1.5px solid var(--line); border-radius: 999px; font-family: inherit;
-            font-size: 15px; outline: none; background: var(--paper-2); color: var(--ink);
-            box-shadow: var(--shadow-sm); transition: all .25s ease;
-        }
-        #search-input::placeholder { color: #9aa8a0; }
-        #search-input:focus {
-            border-color: var(--forest-2); box-shadow: 0 0 0 4px rgba(47,125,95,.13), var(--shadow-sm);
-        }
-        #result-count {
-            font-size: 12.5px; color: var(--ink-soft); margin-bottom: 2px; font-weight: 700;
-            display: inline-block; background: rgba(31,92,70,.07); padding: 3px 12px; border-radius: 999px;
-        }
-        /* ---------- جدول واژه‌ها ---------- */
-        .table-container {
-            width: 100%; max-width: 760px; margin: 12px auto 0 auto;
-            border-radius: var(--radius); overflow: hidden;
-            box-shadow: var(--shadow-md); border: 1px solid var(--line); background: var(--paper-2);
-        }
-        table { width: 100%; border-collapse: collapse; background: var(--paper-2); text-align: right; }
-        th, td {
-            padding: 14px 16px; text-align: right; font-size: 16.5px; line-height: 1.7;
-            border-bottom: 1px solid #f1ece3;
-        }
-        thead th {
-            background: linear-gradient(135deg, #1c4d3c 0%, #2f7d5f 100%);
-            color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .4px; border: none;
-            position: sticky; top: 0;
-        }
-        thead th:first-child { width: 42%; }
-        thead th:last-child { border-right: 1px solid rgba(255,255,255,.16); }
-        tbody tr { transition: background-color .15s ease; }
-        tbody tr:nth-child(even) { background-color: #fdfbf7; }
-        tbody tr:hover { background-color: #eef7f2; }
-        tbody tr:last-child td { border-bottom: none; }
-        tbody td:first-child {
-            font-weight: 800; color: var(--forest); border-left: 1px solid #f1ece3;
-            font-size: 17px;
-        }
-        tbody td:last-child { color: #3d4a44; }
-        /* ---------- دکمه‌های شناور ---------- */
-        .btn-float-container {
-            position: fixed; bottom: 14px; left: 0; right: 0; display: flex;
-            justify-content: center; gap: 8px; z-index: 1000; padding: 0 10px;
-            pointer-events: none; flex-wrap: wrap;
-        }
-        .btn-float {
-            pointer-events: auto; padding: 11px 16px; border: none; border-radius: 999px;
-            cursor: pointer; color: #fff; font-family: inherit; font-weight: 700;
-            box-shadow: 0 8px 22px rgba(31,42,36,.22); display: inline-flex;
-            align-items: center; gap: 6px; font-size: 12.5px;
-            transition: transform .2s, box-shadow .2s, filter .2s;
-        }
-        .btn-float:hover { filter: brightness(1.06); box-shadow: 0 10px 26px rgba(31,42,36,.28); }
-        .btn-float:active { transform: scale(.96); }
-        #quizBtn { background: linear-gradient(135deg, #c99a3f, #a97a24); }
-        #suggestBtn { background: linear-gradient(135deg, #2f7d5f, #1f5c46); }
-        #moreBtn { background: linear-gradient(135deg, #3f7fa8, #2a5f83); }
-        /* ---------- مودال‌ها ---------- */
-        .overlay {
-            display: none; position: fixed; inset: 0; z-index: 10001;
-            background: rgba(24,32,28,.55); backdrop-filter: blur(4px);
-        }
-        .custom-modal {
-            display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%);
-            z-index: 10002; width: min(92vw, 520px); max-height: 85vh; background: var(--paper-2);
-            border-radius: 20px; padding: 18px; overflow-y: auto; text-align: right;
-            box-shadow: var(--shadow-lg); font-family: inherit; border: 1px solid var(--line);
-        }
-        .modal-header {
-            display: flex; justify-content: space-between; align-items: center;
-            border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px;
-        }
-        .modal-header h3 { margin: 0; color: var(--forest); font-size: 17px; font-weight: 800; }
-        .close-btn {
-            border: none; background: rgba(31,42,36,.06); width: 32px; height: 32px;
-            border-radius: 50%; font-size: 20px; line-height: 1; cursor: pointer;
-            color: var(--ink-soft); transition: all .2s; display: grid; place-items: center;
-        }
-        .close-btn:hover { background: rgba(180,85,45,.12); color: var(--clay); }
-        .sticky-modal-header {
-            position: sticky; top: -18px; background: var(--paper-2); padding-top: 4px; z-index: 20;
-            box-shadow: 0 6px 12px -8px rgba(31,42,36,.18);
-            margin: -18px -18px 10px -18px; padding-left: 18px; padding-right: 18px;
-        }
-        #village-search {
-            width: 100%; padding: 11px 15px; border: 1.5px solid var(--line);
-            border-radius: 12px; margin-bottom: 12px; box-sizing: border-box;
-            font-family: inherit; outline: none; background: #fdfbf7; color: var(--ink);
-            transition: all .2s;
-        }
-        #village-search:focus {
-            border-color: var(--forest-2); box-shadow: 0 0 0 3px rgba(47,125,95,.12); background: #fff;
-        }
-        .filter-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-        .tab-btn {
-            flex: 1; padding: 9px; border: 1px solid var(--line); background: #fdfbf7;
-            border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: 700;
-            color: var(--ink-soft); transition: all .2s; font-size: 13px;
-        }
-        .tab-btn:hover { border-color: var(--forest-2); color: var(--forest); }
-        .tab-btn.active {
-            background: linear-gradient(135deg, #2f7d5f, #1f5c46); color: #fff;
-            border-color: transparent; box-shadow: 0 4px 12px rgba(31,92,70,.25);
-        }
-        .village-item {
-            padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px;
-            margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between;
-            align-items: center; background: #fff; transition: all .15s;
-        }
-        .village-item:hover {
-            background: #f2f9f5; border-color: #bfe0d0; transform: translateX(-2px);
-            box-shadow: var(--shadow-sm);
-        }
-        /* ---------- آزمون ---------- */
-        .quiz-option-btn {
-            width: 100%; padding: 12px 15px; margin-bottom: 10px; border: 1.5px solid var(--line);
-            background: #fdfbf7; border-radius: 12px; text-align: right; font-family: inherit;
-            font-size: 15px; cursor: pointer; transition: all .2s; font-weight: 700; color: #3d4a44;
-        }
-        .quiz-option-btn:hover { border-color: var(--forest-2); background: #f2f9f5; }
-        .quiz-option-btn.correct { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
-        .quiz-option-btn.wrong { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
-        /* ---------- فوتر ---------- */
-        .seo-footer {
-            margin-top: 34px; padding: 18px 12px 6px 12px; font-size: 12px;
-            color: #8b968f; text-align: center; line-height: 1.9;
-            border-top: 1px solid rgba(230,222,210,.8); max-width: 760px; margin-left: auto; margin-right: auto;
-        }
-        /* ---------- جزئیات روستا ---------- */
-        .village-detail-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; }
-        .village-title { margin:0 0 8px 0; color: var(--forest); font-size:20px; font-weight:800; }
-        .badge-section { display:inline-block; background:rgba(47,125,95,.1); color: var(--forest); font-size:12px; font-weight:700; padding:3px 12px; border-radius:999px; margin-bottom:10px; }
-        .detail-row { font-size:14px; color:#3d4a44; margin:8px 0; line-height:1.8; padding:8px 10px; border-radius:10px; background:#fdfbf7; border:1px solid #f1ece3; }
-        .back-btn { margin-bottom:12px; padding:8px 16px; background: var(--clay); color:#fff; border:none; border-radius:10px; cursor:pointer; font-family:inherit; font-weight:700; font-size:13px; }
-        @media (max-width: 480px) {
-            h1 { font-size: 23px; }
-            .random-card-word { font-size: 22px; }
-            th, td { padding: 12px 12px; font-size: 15.5px; }
-            tbody td:first-child { font-size: 16px; }
-            .btn-float { padding: 10px 12px; font-size: 11.5px; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7fb">
+<title>واژه‌نامهٔ من</title>
+<style>
+:root{--ink:#20243a;--muted:#74798d;--line:#e8e9f0;--paper:#fff;--bg:#f7f7fb;--accent:#6758d8;--accent-soft:#f0efff;--gold:#e6a91b;--green:#16865e;--red:#c34e5b;--shadow:0 12px 32px #2524490d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.8}button,input{font:inherit}button{cursor:pointer}.shell{width:min(1050px,calc(100% - 32px));margin:0 auto;padding:40px 0 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:27px}.brand h1{font-size:clamp(1.5rem,4vw,2.15rem);margin:0;font-weight:800}.brand p{margin:3px 0 0;color:var(--muted);font-size:.95rem}.badge{background:#eeecff;color:var(--accent);border-radius:99px;padding:7px 13px;font-size:.85rem;font-weight:700;white-space:nowrap}.searchbar{display:flex;gap:10px;margin:22px 0 24px}.searchbox{position:relative;flex:1}.searchbox input{width:100%;height:54px;border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:0 47px 0 15px;outline:none;color:var(--ink);box-shadow:var(--shadow)}.searchbox input:focus{border-color:#9c94ed;box-shadow:0 0 0 3px #6758d81c}.search-icon{position:absolute;right:17px;top:13px;color:var(--muted);font-size:20px}.fav-toggle,.primary,.secondary{border:0;border-radius:14px;min-height:52px;padding:0 17px;font-weight:700;transition:.15s}.fav-toggle{background:#fff;border:1px solid var(--line);color:#55596b;white-space:nowrap}.fav-toggle[aria-pressed="true"]{background:#fff7df;border-color:#f1dc9b;color:#966900}.fav-toggle:hover,.secondary:hover{transform:translateY(-1px)}.primary{background:var(--accent);color:#fff}.primary:hover{background:#5749c6}.secondary{background:#f1f1f7;color:#4f5366}.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:17px 19px;box-shadow:var(--shadow);min-width:0}.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.word{font-size:1.35rem;font-weight:800;line-height:1.5}.translation{color:var(--accent);font-weight:700;margin-top:2px}.part{font-size:.76rem;color:var(--muted);background:#f4f4f8;padding:3px 9px;border-radius:99px;white-space:nowrap}.definition{margin:10px 0 12px;color:#5d6275;font-size:.91rem}.card-actions{display:flex;align-items:center;gap:8px;border-top:1px solid #f0f0f4;padding-top:10px}.star{border:0;background:transparent;color:#a5a7b3;font-size:1.25rem;line-height:1;padding:4px 7px;border-radius:9px}.star:hover{background:#fff8e4}.star.active{color:var(--gold)}.wiki{color:var(--accent);font-size:.84rem;text-decoration:none;margin-right:auto}.wiki:hover{text-decoration:underline}.empty{grid-column:1/-1;text-align:center;padding:42px 15px;color:var(--muted);background:#fff;border:1px dashed #d9dae5;border-radius:18px}.quiz-panel{margin-top:34px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.quiz-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}.quiz-head h2{font-size:1.2rem;margin:0}.quiz-head p{color:var(--muted);font-size:.84rem;margin:2px 0 0}.quiz-question{font-size:1.16rem;font-weight:750;margin:16px 0}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.answer{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);padding:10px 12px;text-align:right}.answer:hover:not(:disabled){border-color:#aaa3ef;background:#faf9ff}.answer:disabled{cursor:default}.answer.correct{background:#eaf7f1;border-color:#a5ddc4;color:#126d4b}.answer.wrong{background:#fff0f1;border-color:#f0bdc2;color:#ad3444}.quiz-message{min-height:28px;color:var(--muted);font-size:.9rem;margin:9px 0}.quiz-footer{display:flex;align-items:center;justify-content:space-between;gap:10px}.score{font-weight:700;color:#52576a}.notice{font-size:.78rem;color:var(--muted);margin-top:18px}.confetti{position:fixed;z-index:10;top:-15px;width:9px;height:13px;pointer-events:none;animation:fall 2.8s linear forwards;border-radius:2px}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}mark{background:#ffe48b;color:inherit;border-radius:3px;padding:0 1px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){.shell{padding-top:25px}.top{align-items:flex-start}.badge{font-size:.75rem}.grid{grid-template-columns:1fr}.searchbar{gap:7px}.fav-toggle{padding:0 11px;font-size:.86rem}.answers{grid-template-columns:1fr}.quiz-panel{padding:17px}.quiz-head{align-items:flex-start}}
+</style>
 </head>
 <body>
-
-    <div class="site-head">
-        <h1>لغت‌نامه تاتی الموتی</h1>
-        <div id="author">اثر: مرتضی برخورداری</div>
+<main class="shell">
+  <header class="top">
+    <div class="brand"><h1>واژه‌نامهٔ من</h1><p>واژه‌ها را پیدا کن، مرور کن و یاد بگیر.</p></div>
+    <div class="badge" id="wordCount">۰ واژه</div>
+  </header>
+  <section aria-label="جست‌وجوی واژه‌ها">
+    <div class="searchbar">
+      <label class="searchbox"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">جست‌وجو</span><input id="searchInput" type="search" autocomplete="off" placeholder="جست‌وجوی واژه یا معنی…" aria-label="جست‌وجوی واژه یا معنی"></label>
+      <button class="fav-toggle" id="favToggle" type="button" aria-pressed="false" aria-label="نمایش واژه‌های موردعلاقه">☆ موردعلاقه‌ها</button>
     </div>
+  </section>
+  <div class="toolbar"><span id="resultCount" aria-live="polite"></span><span>برای ذخیره، ستارهٔ کنار واژه را بزن.</span></div>
+  <section class="grid" id="wordList" aria-label="فهرست واژه‌ها"></section>
 
-    <div class="random-card-wrapper">
-        <div class="random-card-title">
-            <span>✨ واژه روز الموت</span>
-            <span style="font-size: 11px; opacity: 0.9;">گویش کهن تاتی</span>
-        </div>
-        <div id="rndWord" class="random-card-word">در حال بارگذاری...</div>
-        <div id="rndMeaning" class="random-card-meaning"></div>
-        <div class="random-card-actions">
-            <button type="button" class="random-btn" onclick="showNextRandomWord()">🔄 واژه بعدی</button>
-            <button type="button" class="random-btn" onclick="shareRandomWord()">📤 اشتراک‌گذاری</button>
-        </div>
-    </div>
-
-    <div class="sticky-header">
-        <input type="text" id="search-input" placeholder="جستجو در تاتی یا فارسی...">
-        <div id="result-count"></div>
-    </div>
-
-    <div class="table-container">
-        <table id="dictionary-table">
-            <thead>
-                <tr>
-                    <th>تاتی</th>
-                    <th>فارسی</th>
-                </tr>
-            </thead>
-            <tbody id="table-body"></tbody>
-        </table>
-    </div>
-
-    <div class="btn-float-container">
-        <button id="quizBtn" class="btn-float"><span>🎯</span> آزمون تاتی</button>
-        <button id="suggestBtn" class="btn-float"><span>➕</span> پیشنهاد واژه</button>
-        <button id="moreBtn" class="btn-float"><span>📚</span> الموت‌شناسی</button>
-    </div>
-    <div class="seo-footer">
-        <p>مرجع تخصصی لغت‌نامه تاتی الموت | گردآوری اصطلاحات و گویش‌های اصیل منطقه الموت</p>
-    </div>
-
-    <div id="overlay" class="overlay"></div>
-    <div id="quizModal" class="custom-modal">
-        <div class="modal-header">
-            <h3>🎯 چالش: چقدر تاتی بلدی؟</h3>
-            <button class="close-btn" onclick="closeAllModals()">&times;</button>
-        </div>
-        <div id="quiz-body" style="text-align: center;">
-            <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:13px; color:#64748b; font-weight:bold;">
-                <span id="quiz-counter">سوال ۱ از ۵</span>
-                <span id="quiz-score">امتیاز: ۰</span>
-            </div>
-            <div style="background:#f2f9f5; padding:15px; border-radius:14px; margin-bottom:16px; border:1px solid #d9ece2;">
-                <div style="font-size:14px; color:#475569; margin-bottom:6px;">معنی این واژه چیست؟</div>
-                <div id="quiz-question-word" style="font-size:24px; font-weight:800; color:#1f5c46;">...</div>
-            </div>
-            <div id="quiz-options-container"></div>
-            <div id="quiz-feedback" style="min-height:24px; margin-top:10px; font-size:14px; font-weight:bold;"></div>
-            <button id="quiz-next-btn" onclick="loadNextQuestion()" style="display:none; width:100%; margin-top:12px; padding:12px; background:linear-gradient(135deg,#2f7d5f,#1f5c46); color:#fff; border:none; border-radius:12px; font-family:inherit; font-weight:bold; cursor:pointer;">
-                سوال بعدی ⬅️
-            </button>
-        </div>
-        <div id="quiz-result" style="display:none; text-align:center; padding:10px;">
-            <div style="font-size:45px; margin-bottom:8px;">🏆</div>
-            <h3 id="quiz-result-title" style="margin:0 0 8px 0; color:#1f2a24;">نتیجه آزمون</h3>
-            <p id="quiz-result-desc" style="color:#475569; font-size:15px; line-height:1.6; margin-bottom:16px;"></p>
-            <button onclick="startQuiz()" style="width:100%; padding:12px; background:linear-gradient(135deg,#2f7d5f,#1f5c46); color:#fff; border:none; border-radius:12px; font-family:inherit; font-weight:bold; cursor:pointer; margin-bottom:8px;">
-                🔄 شروع آزمون جدید
-            </button>
-            <button onclick="closeAllModals()" style="width:100%; padding:10px; background:#efeae1; color:#4a5a52; border:none; border-radius:12px; font-family:inherit; font-weight:bold; cursor:pointer;">
-                بستن
-            </button>
-        </div>
-    </div>
-
-    <div id="suggestModal" class="custom-modal">
-        <div class="modal-header"><h3>پیشنهاد واژه جدید</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
-        <form action="https://formspree.io/f/xeaeklvn" method="POST">
-            <input type="text" name="tati_word" placeholder="واژه تاتی (الزامی)" required style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
-            <input type="text" name="farsi_word" placeholder="معنی فارسی (الزامی)" required style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
-            <textarea name="description" placeholder="مثال، تلفظ یا توضیحات (اختیاری)..." style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; height:85px; font-family:inherit; border-radius:10px; border:1px solid #e6ded2; background:#fdfbf7;"></textarea>
-            <input type="text" name="sender_info" placeholder="نام شما یا روستای مربوطه (اختیاری)" style="width:100%; padding:11px; margin-bottom:12px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
-            <button type="submit" style="width:100%; padding:13px; background:linear-gradient(135deg, #2f7d5f, #1f5c46); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold; font-size:15px; font-family:inherit;">ارسال پیشنهاد </button>
-        </form>
-    </div>
-
-    <div id="moreModal" class="custom-modal">
-        <div id="list-view">
-            <div class="sticky-modal-header">
-                <div class="modal-header">
-                    <h3 id="modal-title">(در حال به روزرسانی)روستاهای الموت</h3>
-                    <button class="close-btn" onclick="closeAllModals()">&times;</button>
-                </div>
-                <input type="text" id="village-search" placeholder="جستجوی نام روستا...">
-                <div class="filter-tabs">
-                    <button class="tab-btn active" onclick="filterVillages('همه')">همه</button>
-                    <button class="tab-btn" onclick="filterVillages('شرقی')">شرقی</button>
-                    <button class="tab-btn" onclick="filterVillages('غربی')">غربی</button>
-                </div>
-            </div>
-            <div id="villages-container"></div>
-        </div>
-        <div id="detail-view" style="display:none;">
-            <button class="back-btn" onclick="backToList()">🔙 بازگشت به لیست</button>
-            <div id="village-detail-content"></div>
-        </div>
-    </div>
-
-    <script src="data.js?v=5"></script>
-    <script src="places.js?v=5"></script>
-    <script>
-        const tableBody = document.getElementById('table-body');
-        const searchInput = document.getElementById('search-input');
-        const resultCount = document.getElementById('result-count');
-        function cleanDiacritics(str) { return (str || '').replace(/[\u064B-\u065F\u0670]/g, '').trim(); }
-        function getUniqueWords(list) {
-            const uniqueMap = new Map();
-            list.forEach(word => {
-                if (!word || typeof word.tati !== 'string') return;
-                const tatiText = word.tati.trim();
-                const key = tatiText.normalize('NFC');
-                const farsiText = String(word.farsi || '').trim().replace(/\.$/, '');
-                if (!uniqueMap.has(key)) { uniqueMap.set(key, { ...word, tati: tatiText, farsi: farsiText }); } else {
-                    const existingWord = uniqueMap.get(key);
-                    const oldMeanings = existingWord.farsi.split('،').map(item => item.trim()).filter(Boolean);
-                    if (farsiText && !oldMeanings.includes(farsiText)) { oldMeanings.push(farsiText); existingWord.farsi = oldMeanings.join('، '); }
-                }
-            });
-            return Array.from(uniqueMap.values());
-        }
-        function renderDict() {
-            const val = searchInput.value.trim().toLowerCase();
-            const rawList = (typeof words !== 'undefined') ? words : [];
-            const list = getUniqueWords(rawList);
-            const filtered = list.filter(w => {
-                if (!val) return true;
-                const tatiClean = cleanDiacritics(w.tati).toLowerCase();
-                const farsiClean = cleanDiacritics(w.farsi).toLowerCase();
-                return w.tati.toLowerCase().includes(val) || w.farsi.toLowerCase().includes(val) || tatiClean.includes(val) || farsiClean.includes(val);
-            });
-            filtered.sort((a, b) => { const aClean = cleanDiacritics(a.tati); const bClean = cleanDiacritics(b.tati); return aClean.localeCompare(bClean, 'fa'); });
-            tableBody.innerHTML = filtered.map(w => `<tr><td>${w.tati}</td><td>${w.farsi}</td></tr>`).join('');
-            resultCount.textContent = `تعداد واژه‌ها: ${filtered.length}`;
-        }
-        searchInput.addEventListener('input', renderDict);
-        renderDict();
-        const overlay = document.getElementById('overlay');
-        function openModal(id) { overlay.style.display = 'block'; document.getElementById(id).style.display = 'block'; }
-        function closeAllModals() {
-            overlay.style.display = 'none';
-            document.querySelectorAll('.custom-modal').forEach(m => m.style.display = 'none');
-            document.getElementById('detail-view').style.display = 'none';
-            document.getElementById('list-view').style.display = 'block';
-        }
-        document.getElementById('suggestBtn').onclick = () => openModal('suggestModal');
-        document.getElementById('moreBtn').onclick = () => { openModal('moreModal'); renderVillages('همه'); };
-        document.getElementById('quizBtn').onclick = () => { openModal('quizModal'); startQuiz(); };
-        overlay.onclick = closeAllModals;
-        let currentVillageFilter = 'همه';
-        function renderVillages(filter, search = '') {
-            currentVillageFilter = filter;
-            const container = document.getElementById('villages-container');
-            const list = (typeof alamutVillages !== 'undefined') ? alamutVillages : [];
-            const searchVal = (search || '').trim().toLowerCase();
-            const filtered = list.filter(v => {
-                const regionName = (v.region || v.section || '');
-                const matchFilter = (filter === 'همه') || regionName.includes(filter);
-                const matchSearch = !searchVal || (v.name && v.name.toLowerCase().includes(searchVal));
-                return matchFilter && matchSearch;
-            });
-            if (filtered.length === 0) { container.innerHTML = `<div style="text-align:center; padding:15px; color:#888;">روستایی یافت نشد!</div>`; return; }
-            container.innerHTML = filtered.map((v) => {
-                const regionName = v.region || v.section || '';
-                return `<div class="village-item" onclick="showDetail('${v.name}')"><span style="font-weight:bold;">${v.name}</span><span style="color:#1f5c46; font-size:12px; background:#e6f4ed; padding:2px 10px; border-radius:999px;">${regionName}</span></div>`;
-            }).join('');
-        }
-        function filterVillages(f) {
-            document.querySelectorAll('#moreModal .tab-btn').forEach(b => { b.classList.toggle('active', b.innerText.trim() === f); });
-            renderVillages(f, document.getElementById('village-search').value);
-        }
-        document.getElementById('village-search').addEventListener('input', (e) => { renderVillages(currentVillageFilter, e.target.value); });
-        function showDetail(vName) {
-            const list = (typeof alamutVillages !== 'undefined') ? alamutVillages : [];
-            const v = list.find(item => item.name === vName);
-            if (!v) return;
-            document.getElementById('list-view').style.display = 'none';
-            document.getElementById('detail-view').style.display = 'block';
-            const regionName = v.region || v.section || "الموت";
-            document.getElementById('village-detail-content').innerHTML = `
-                <div class="village-detail-card">
-                    <h3 class="village-title">${v.name}</h3>
-                    <div class="badge-section">${regionName}</div>
-                    ${v.population ? `<div class="detail-row">👥 <strong>جمعیت:</strong> ${v.population}</div>` : ''}
-                    ${v.dehestan ? `<div class="detail-row">📍 <strong>دهستان:</strong> ${v.dehestan}</div>` : ''}
-                    ${v.souvenirs ? `<div class="detail-row">🍯 <strong>محصولات:</strong> ${v.souvenirs}</div>` : ''}
-                    <div class="detail-row" style="background:#f2f9f5; border-color:#d9ece2;">📜 <strong>معرفی:</strong><br>${v.description || 'توضیحاتی ثبت نشده.'}</div>
-                    <button onclick="openWikiFrame('${v.name}')" style="margin-top:15px; padding:10px 20px; background:linear-gradient(135deg,#2f7d5f,#1f5c46); color:white; border:none; border-radius:10px; width:100%; cursor:pointer; font-family:inherit; font-weight:700;">🌐 مشاهده ویکی‌پدیا</button>
-                </div>
-            `;
-        }
-        function openWikiFrame(vName) {
-            const list = (typeof alamutVillages !== 'undefined') ? alamutVillages : [];
-            const v = list.find(item => item.name === vName);
-            if (!v) return;
-            document.getElementById('village-detail-content').innerHTML = `
-                <div style="text-align:center; margin-bottom:10px;"><button onclick="showDetail('${v.name}')" style="padding:8px 16px; background:#b4552d; color:white; border:none; border-radius:10px; cursor:pointer; font-family:inherit; font-weight:700;">↩️ بازگشت</button></div>
-                <iframe src="https://fa.m.wikipedia.org/wiki/${encodeURIComponent(v.wiki || v.name)}" style="width:100%; height:70vh; border:1px solid #e6ded2; border-radius:10px;"></iframe>
-            `;
-        }
-        function backToList() { document.getElementById('detail-view').style.display = 'none'; document.getElementById('list-view').style.display = 'block'; }
-        let currentRandomWordItem = null;
-        function showNextRandomWord() {
-            const rawList = (typeof words !== 'undefined') ? words : [];
-            const list = getUniqueWords(rawList);
-            if (!list || list.length === 0) return;
-            currentRandomWordItem = list[Math.floor(Math.random() * list.length)];
-            document.getElementById('rndWord').textContent = currentRandomWordItem.tati;
-            document.getElementById('rndMeaning').textContent = currentRandomWordItem.farsi;
-        }
-        function shareRandomWord() {
-            if (!currentRandomWordItem) return;
-            const text = `✨ واژه کهن تاتی الموتی: «${currentRandomWordItem.tati}»: ${currentRandomWordItem.farsi}\n\n📱 دانلود لغت‌نامه تاتی الموتی از کافه‌بازار`;
-            if (navigator.share) { navigator.share({ title: 'لغت‌نامه تاتی الموتی', text: text }).catch(() => {}); }
-            else if (navigator.clipboard) { navigator.clipboard.writeText(text); alert('متن واژه کپی شد!'); }
-        }
-        showNextRandomWord();
-        let quizIndex = 0, quizScore = 0;
-        let currentQuestion = null;
-        function startQuiz() { quizIndex = 0; quizScore = 0; document.getElementById('quiz-body').style.display = 'block'; document.getElementById('quiz-result').style.display = 'none'; loadNextQuestion(); }
-        function loadNextQuestion() {
-            const rawList = (typeof words !== 'undefined') ? words : [];
-            const list = getUniqueWords(rawList);
-            if (quizIndex >= 5) { showQuizResult(); return; }
-            quizIndex++;
-            document.getElementById('quiz-counter').textContent = `سوال ${quizIndex} از ۵`;
-            document.getElementById('quiz-score').textContent = `امتیاز: ${quizScore}`;
-            document.getElementById('quiz-next-btn').style.display = 'none';
-            const target = list[Math.floor(Math.random() * list.length)];
-            currentQuestion = target;
-            document.getElementById('quiz-question-word').textContent = target.tati;
-            const options = [target.farsi];
-            while (options.length < 4) {
-                const randomOther = list[Math.floor(Math.random() * list.length)].farsi;
-                if (!options.includes(randomOther)) options.push(randomOther);
-            }
-            options.sort(() => Math.random() - 0.5);
-            document.getElementById('quiz-options-container').innerHTML = options.map(opt => `<button type="button" class="quiz-option-btn" onclick="selectAnswer(this, '${opt.replace(/'/g, "\\'")}')">${opt}</button>`).join('');
-        }
-        function selectAnswer(b, text) {
-            document.querySelectorAll('.quiz-option-btn').forEach(b => b.disabled = true);
-            if (text === currentQuestion.farsi) { b.classList.add('correct'); quizScore += 20; } else { b.classList.add('wrong'); }
-            document.getElementById('quiz-score').textContent = `امتیاز: ${quizScore}`;
-            document.getElementById('quiz-next-btn').style.display = 'block';
-        }
-        function showQuizResult() {
-            document.getElementById('quiz-body').style.display = 'none';
-            document.getElementById('quiz-result').style.display = 'block';
-            document.getElementById('quiz-result-desc').innerHTML = quizScore >= 80 ? 'شما یک تاتی‌دان اصیل هستید!' : 'تلاش خوبی بود، بیشتر تمرین کن!';
-        }
-    </script>
+  <section class="quiz-panel" aria-labelledby="quizTitle">
+    <div class="quiz-head"><div><h2 id="quizTitle">آزمون کوتاه</h2><p>معنی درست واژه را انتخاب کن.</p></div><span class="badge" id="quizProgress">آماده</span></div>
+    <div id="quizArea"><p class="quiz-question" id="question">برای شروع آزمون آماده‌ای؟</p><div class="answers" id="answers"></div></div>
+    <p class="quiz-message" id="quizMessage" aria-live="polite"></p>
+    <div class="quiz-footer"><span class="score" id="score">امتیاز: ۰ / ۰</span><button class="primary" id="quizButton" type="button">شروع آزمون</button></div>
+  </section>
+  <p class="notice">واژه‌های موردعلاقه فقط در همین مرورگر ذخیره می‌شوند.</p>
+</main>
+<script>
+'use strict';
+const words=[
+{id:1,word:'سلام',translation:'hello',part:'عبارت',definition:'برای خوشامدگویی یا آغاز گفتگو به کار می‌رود.'},
+{id:2,word:'کتاب',translation:'book',part:'اسم',definition:'مجموعه‌ای از نوشته‌ها یا مطالب چاپ‌شده یا دیجیتال.'},
+{id:3,word:'دوست',translation:'friend',part:'اسم',definition:'کسی که با او رابطه‌ای صمیمی و دوستانه دارید.'},
+{id:4,word:'آب',translation:'water',part:'اسم',definition:'مایعی بی‌رنگ و بی‌بو که برای زندگی ضروری است.'},
+{id:5,word:'زیبا',translation:'beautiful',part:'صفت',definition:'دارای زیبایی و خوشایند برای دیدن.'},
+{id:6,word:'خانه',translation:'house',part:'اسم',definition:'جایی که فرد یا خانواده در آن زندگی می‌کنند.'},
+{id:7,word:'دانش',translation:'knowledge',part:'اسم',definition:'آگاهی و شناختی که از یادگیری به دست می‌آید.'},
+{id:8,word:'سفر',translation:'journey',part:'اسم',definition:'رفتن از جایی به جای دیگر، معمولاً برای مدتی.'},
+{id:9,word:'امید',translation:'hope',part:'اسم',definition:'انتظار و باور به رخدادهای خوب در آینده.'},
+{id:10,word:'مهربان',translation:'kind',part:'صفت',definition:'با محبت و خوش‌رفتار با دیگران.'},
+{id:11,word:'آرام',translation:'calm',part:'صفت',definition:'بدون شتاب، نگرانی یا آشفتگی.'},
+{id:12,word:'یادگیری',translation:'learning',part:'اسم',definition:'فرایند به‌دست‌آوردن دانش یا مهارت تازه.'}
+];
+const byId=id=>words.find(w=>w.id===id);
+const normalize=value=>String(value??'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/ة/g,'ه').replace(/[ـ]/g,'').toLocaleLowerCase('fa').trim();
+const normalizeDigits=value=>String(value).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const storageKey='my-vocabulary-favorites-v1';let favorites=new Set();
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(id=>words.some(w=>w.id===id)));}catch(_){favorites=new Set();}
+let favoritesOnly=false;
+const searchInput=document.getElementById('searchInput'),list=document.getElementById('wordList'),favToggle=document.getElementById('favToggle');
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function highlight(text,query){const safe=escapeHTML(text),q=normalize(query);if(!q)return safe;const n=normalize(text);let at=n.indexOf(q);if(at<0)return safe;/* Normalization can alter length; highlight the corresponding source span safely. */const source=text;const terms=q.split(/\s+/).filter(Boolean);let found=source;for(const term of terms){const idx=normalize(found).indexOf(term);if(idx>=0){const left=found.slice(0,idx),match=found.slice(idx,idx+term.length),right=found.slice(idx+term.length);found=escapeHTML(left)+'<mark>'+escapeHTML(match)+'</mark>'+escapeHTML(right);return found;}}return safe;}
+function render(){const query=searchInput.value;const nq=normalize(query);const shown=words.filter(w=>(!favoritesOnly||favorites.has(w.id))&&(!nq||[w.word,w.translation,w.definition,w.part].some(v=>normalize(v).includes(nq))));document.getElementById('wordCount').textContent=`${words.length} واژه`;document.getElementById('resultCount').textContent=`${shown.length} واژه نمایش داده می‌شود`;if(!shown.length){list.innerHTML='<div class="empty">واژه‌ای پیدا نشد. عبارت دیگری را جست‌وجو کن.</div>';return;}list.innerHTML=shown.map(w=>{const title=nq?highlight(w.word,query):escapeHTML(w.word),trans=nq?highlight(w.translation,query):escapeHTML(w.translation),def=nq?highlight(w.definition,query):escapeHTML(w.definition);const active=favorites.has(w.id);const wiki='https://en.wikipedia.org/wiki/'+encodeURIComponent(w.translation.replace(/\s+/g,'_'));return `<article class="card"><div class="card-top"><div><div class="word">${title}</div><div class="translation">${trans}</div></div><span class="part">${escapeHTML(w.part)}</span></div><p class="definition">${def}</p><div class="card-actions"><button class="star ${active?'active':''}" type="button" data-star="${w.id}" aria-pressed="${active}" aria-label="${active?'حذف':'افزودن'} ${escapeHTML(w.word)} ${active?'از':'به'} موردعلاقه‌ها">${active?'★':'☆'}</button><a class="wiki" href="${wiki}" target="_blank" rel="noopener noreferrer">ویکی‌پدیا ↗</a></div></article>`;}).join('');}
+searchInput.addEventListener('input',render);favToggle.addEventListener('click',()=>{favoritesOnly=!favoritesOnly;favToggle.setAttribute('aria-pressed',String(favoritesOnly));favToggle.innerHTML=favoritesOnly?'★ فقط موردعلاقه‌ها':'☆ موردعلاقه‌ها';render();});
+list.addEventListener('click',e=>{const b=e.target.closest('[data-star]');if(!b)return;const id=Number(b.dataset.star);if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem(storageKey,JSON.stringify([...favorites]));}catch(_){/* Storage may be unavailable; current-session toggle still works. */}render();});
+// Quiz state is guarded against empty banks, duplicate clicks, and incomplete rounds.
+let quiz=null;const qButton=document.getElementById('quizButton'),qMessage=document.getElementById('quizMessage'),question=document.getElementById('question'),answers=document.getElementById('answers');
+function resetQuiz(){quiz=null;question.textContent='برای شروع آزمون آماده‌ای؟';answers.innerHTML='';qMessage.textContent='';document.getElementById('quizProgress').textContent='آماده';document.getElementById('score').textContent='امتیاز: ۰ / ۰';qButton.textContent='شروع آزمون';}
+function startQuiz(){if(words.length<4){qMessage.textContent='برای آزمون به دست‌کم چهار واژه نیاز است.';return;}quiz={items:[...words].sort(()=>Math.random()-.5).slice(0,Math.min(5,words.length)),index:0,correct:0,locked:false};qButton.textContent='شروع دوباره';showQuestion();}
+function showQuestion(){if(!quiz||quiz.index>=quiz.items.length){finishQuiz();return;}quiz.locked=false;const w=quiz.items[quiz.index];question.textContent=`معنی «${w.word}» کدام است؟`;document.getElementById('quizProgress').textContent=`${quiz.index+1} از ${quiz.items.length}`;qMessage.textContent='';const distractors=words.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3);const choices=[w,...distractors].sort(()=>Math.random()-.5);answers.innerHTML=choices.map(x=>`<button class="answer" type="button" data-answer="${x.id}">${escapeHTML(x.translation)}</button>`).join('');}
+answers.addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b||!quiz||quiz.locked)return;quiz.locked=true;const correct=Number(b.dataset.answer)===quiz.items[quiz.index].id;if(correct)quiz.correct++;answers.querySelectorAll('.answer').forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===quiz.items[quiz.index].id)x.classList.add('correct');});if(!correct)b.classList.add('wrong');qMessage.textContent=correct?'آفرین، پاسخ درست است.':'این بار نه؛ پاسخ درست با رنگ سبز مشخص شده است.';quiz.index++;setTimeout(()=>{if(quiz&&quiz.index<quiz.items.length)showQuestion();else finishQuiz();},750);});
+function finishQuiz(){if(!quiz)return;const total=quiz.items.length,score=total?Math.round(quiz.correct/total*100):0;question.textContent=`آزمون تمام شد؛ امتیاز شما ${score}٪ است.`;answers.innerHTML='';qMessage.textContent=score>=80?'عالی بود! نتیجهٔ درخشانی گرفتی. 🎉': 'با کمی تمرین می‌توانی امتیازت را بهتر کنی.';document.getElementById('quizProgress').textContent='پایان';document.getElementById('score').textContent=`امتیاز: ${quiz.correct} / ${total}`;qButton.textContent='آزمون دوباره';if(score>=80)celebrate();}
+function celebrate(){const colors=['#6758d8','#f0b429','#22a879','#ef6472','#5aa9e6'];for(let i=0;i<75;i++){const piece=document.createElement('i');piece.className='confetti';piece.setAttribute('aria-hidden','true');piece.style.left=Math.random()*100+'vw';piece.style.backgroundColor=colors[i%colors.length];piece.style.animationDelay=(Math.random()*.8)+'s';piece.style.transform=`rotate(${Math.random()*360}deg)`;document.body.appendChild(piece);setTimeout(()=>piece.remove(),4000);}}
+qButton.addEventListener('click',()=>{if(!quiz||quiz.index>=quiz.items.length)startQuiz();else startQuiz();});
+render();
+</script>
 </body>
 </html>
