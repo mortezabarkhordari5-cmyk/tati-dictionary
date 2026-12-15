@@ -348,10 +348,30 @@
         function cleanDiacritics(str) { return (str || '').replace(/[\u064B-\u065F\u0670]/g, '').trim(); }
         /* --- تلفظ انگلیسی: transliteration حروف ... (بدون تغییر data.js) --- */
         function toEnglishPronunciation(str){
-            const map={'آ':'a','ا':'a','ب':'b','پ':'p','ت':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'e','غ':'gh','ف':'f','ق':'gh','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','و':'v','ه':'h','ي':'y','ی':'y','ئ':'y','ء':'','ؤ':'o','أ':'a','إ':'e','ٱ':'a','َ':'a','ِ':'e','ُ':'o','ّ':'','ْ':'','ٔ':'','ة':'h','ۀ':'e','\\u200c':'-','‌':'-',' ': ' ', '-':'-',"'":"'"};
-            let s=cleanDiacritics(String(str||''));
+            const map={'آ':'a','ا':'a','ب':'b','پ':'p','ت':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ذ':'z','ر':'r','ز':'z','ژ':'zh','س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'e','غ':'gh','ف':'f','ق':'gh','ک':'k','گ':'g','ل':'l','م':'m','ن':'n','و':'v','ه':'h','ي':'y','ی':'y','ئ':'y','ء':'','ؤ':'o','أ':'a','إ':'e','ٱ':'a','َ':'a','ِ':'e','ُ':'o','ْ':'','ً':'an','ٍ':'en','ٌ':'on','ٔ':'','ة':'h','ۀ':'e','\u200c':'-','‌':'-',' ': ' ', '-':'-',"'":"'"};
+            const shadda='\u0651';
+            let s=String(str||'');
             let out='';
-            for(const ch of s){ out += (map[ch]!==undefined? map[ch] : (/^[A-Za-z0-9]$/.test(ch)? ch : '')); }
+            let lastCons=''; let lastConsEnd=0; let prevCh='';
+            for(const ch of s){
+                if(ch===shadda){
+                    if(lastCons){ out=out.slice(0,lastConsEnd)+lastCons+out.slice(lastConsEnd); lastConsEnd+=lastCons.length; }
+                    continue;
+                }
+                if(map[ch]!==undefined){
+                    const v=map[ch];
+                    if((ch==='ا'||ch==='آ') && prevCh==='\u064B'){ prevCh=ch; continue; }
+                    if(ch==='\u064B' && (prevCh==='ا'||prevCh==='آ') && out.endsWith('a')){ out=out.slice(0,-1); }
+                    out+=v;
+                    // Base consonant (not a vowel/diacritic) is a shadda target.
+                    if(v && !/^[aeiou]/.test(v) && !['an','en','on'].includes(v) && ch>='\u0621'){ lastCons=v; lastConsEnd=out.length; }
+                    prevCh=ch;
+                    continue;
+                }
+                if(/^[A-Za-z0-9]$/.test(ch)){ out+=ch; lastCons=ch; lastConsEnd=out.length; }
+                // Any other diacritic (sukun handled above, maddah آ handled as base) is ignored.
+                prevCh=ch;
+            }
             return out.replace(/-+/g,'-').replace(/\s+/g,' ').trim();
         }
         function getUniqueWords(list) {
