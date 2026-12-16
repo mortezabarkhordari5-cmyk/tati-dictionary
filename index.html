@@ -231,16 +231,6 @@
         .badge-section { display:inline-block; background:rgba(47,125,95,.1); color: var(--forest); font-size:12px; font-weight:700; padding:3px 12px; border-radius:999px; margin-bottom:10px; }
         .detail-row { font-size:14px; color:#3d4a44; margin:8px 0; line-height:1.8; padding:8px 10px; border-radius:10px; background:#fdfbf7; border:1px solid #f1ece3; }
         .back-btn { margin-bottom:12px; padding:8px 16px; background: var(--clay); color:#fff; border:none; border-radius:10px; cursor:pointer; font-family:inherit; font-weight:700; font-size:13px; }
-        /* دکمه پخش تلفظ تاتی - افزوده شده بدون تغییر ساختار داده‌ها */
-        .tati-speak-btn {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 30px; height: 30px; margin: 0 4px; padding: 0;
-            border: 1px solid rgba(47,125,95,.25); border-radius: 50%;
-            background: #eef7f2; color: var(--forest); cursor: pointer;
-            font-size: 15px; vertical-align: middle; font-family: inherit;
-        }
-        .tati-speak-btn:hover { background: #dcefe5; }
-        .tati-speak-btn:focus-visible { outline: 2px solid var(--forest-2); outline-offset: 2px; }
         @media (max-width: 480px) {
             h1 { font-size: 23px; }
             .random-card-word { font-size: 22px; }
@@ -270,7 +260,6 @@
         <div id="rndWord" class="random-card-word">در حال بارگذاری...</div>
         <div id="rndMeaning" class="random-card-meaning"></div>
         <div class="random-card-actions">
-            <button type="button" class="random-btn" onclick="speakTatiWord(currentRandomWordItem && currentRandomWordItem.tati)">🔊 شنیدن تلفظ</button>
             <button type="button" class="random-btn" onclick="showNextRandomWord()">🔄 واژه بعدی</button>
             <button type="button" class="random-btn" onclick="shareRandomWord()">📤 اشتراک‌گذاری</button>
         </div>
@@ -432,26 +421,9 @@
                 return w.tati.toLowerCase().includes(val) || w.farsi.toLowerCase().includes(val) || tatiClean.includes(val) || farsiClean.includes(val) || toEnglishPronunciation(w.tati).includes(val);
             });
             filtered.sort((a, b) => { const aClean = cleanDiacritics(a.tati); const bClean = cleanDiacritics(b.tati); return aClean.localeCompare(bClean, 'fa'); });
-            tableBody.innerHTML = filtered.map(w => `<tr><td>${w.tati}<button type="button" class="tati-speak-btn" title="شنیدن تلفظ واژه" aria-label="شنیدن تلفظ ${String(w.tati).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}" onclick="speakTatiWord(this.getAttribute('data-word'))" data-word="${String(w.tati).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}">🔊</button></td><td dir="ltr">${toEnglishPronunciation(w.tati)}</td><td>${w.farsi}</td></tr>`).join('');
+            tableBody.innerHTML = filtered.map(w => `<tr><td>${w.tati}</td><td dir="ltr">${toEnglishPronunciation(w.tati)}</td><td>${w.farsi}</td></tr>`).join('');
             resultCount.textContent = `تعداد واژه‌ها: ${filtered.length}`;
         }
-        // خواندن خودکار واژه با موتور گفتار مرورگر (صدای فارسی دستگاه)
-        function speakTatiWord(word) {
-            const text = String(word || '').trim();
-            if (!text) return;
-            if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-                alert('امکان پخش گفتار در این مرورگر وجود ندارد. لطفاً از مرورگر به‌روز استفاده کنید.');
-                return;
-            }
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'fa-IR';
-            utterance.rate = 0.82;
-            utterance.pitch = 1;
-            utterance.volume = 1;
-            window.speechSynthesis.speak(utterance);
-        }
-
         searchInput.addEventListener('input', renderDict);
         renderDict();
         const overlay = document.getElementById('overlay');
