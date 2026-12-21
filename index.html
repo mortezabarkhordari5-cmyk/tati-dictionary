@@ -271,9 +271,33 @@ overflow: hidden;
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
 }
+        #splash-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    background: #10251d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .5s ease;
+}
+
+#splash-screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#splash-screen.hide {
+    opacity: 0;
+    pointer-events: none;
+}
     </style>
 </head>
 <body>
+    <div id="splash-screen">
+    <img src="JbFwTA7bpGZEzdcxUoSWMrrET4E-Z3MVMFTbTLOYlt2sZqa-PQ.png" alt="بنر لغت‌نامه تاتی الموتی">
+</div>
     <div class="site-head">
         <h1>لغت‌نامه تاتی الموتی</h1>
         <div id="author">اثر: مرتضی برخورداری</div>
@@ -567,5 +591,21 @@ overflow: hidden;
             document.getElementById('quiz-result-desc').innerHTML = quizScore >= 80 ? 'شما یک تاتی‌دان اصیل هستید!' : 'تلاش خوبی بود، بیشتر تمرین کن!';
         }
     </script>
+    <script>
+    window.addEventListener('load', function () {
+        setTimeout(function () {
+            const splash = document.getElementById('splash-screen');
+            if (!splash) return;
+
+            splash.classList.add('hide');
+
+            setTimeout(function () {
+                splash.remove();
+            }, 500);
+        }, 3000);
+    });
+</script>
+</body>
+
 </body>
 </html>
