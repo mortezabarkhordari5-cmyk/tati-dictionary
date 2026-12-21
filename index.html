@@ -255,7 +255,9 @@ tbody td:last-child {
         }
         .yalda-message {
     display: block;
-    width: fit-content;
+    width: 90%;
+max-width: 420px;
+overflow: hidden;
     margin: 10px auto;
     padding: 8px 22px;
     border-radius: 25px;
@@ -265,7 +267,6 @@ tbody td:last-child {
     font-weight: bold;
     animation: yaldaFloat 2.4s ease-in-out infinite;
 }
-
 @keyframes yaldaFloat {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-5px); }
@@ -277,7 +278,7 @@ tbody td:last-child {
         <h1>لغت‌نامه تاتی الموتی</h1>
         <div id="author">اثر: مرتضی برخورداری</div>
     </div>
-    <div class="yalda-message">🍉 چلّا شَو بر تمام الموتیان مِبارَک ✨</div>
+    <div class="yalda-message"><marquee behavior="scroll" direction="right" scrollamount="4">🍉 چِلّا شو بر تمام الموتیان مبارک ✨</marquee></div>
     <div class="random-card-wrapper">
         <div class="random-card-title">
             <span>✨ واژه روز الموت</span>
