@@ -302,10 +302,36 @@ overflow: hidden;
         <h1>لغت‌نامه تاتی الموتی</h1>
         <div id="author">اثر: مرتضی برخورداری</div>
     </div>
-    <div class="yalda-message" style="overflow: hidden; white-space: nowrap;">
-  <marquee behavior="scroll" direction="right" scrollamount="8" width="100%" hspace="0" style="display: block; width: 100%; white-space: nowrap;">
-    🌸 میلاد باسعادت حضرت علی علیه‌السلام، اسوه‌ی ایمان، شجاعت و مهربانی، و روز پدر را به همه‌ی پدران عزیز تبریک می‌گویم 🌸 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  </marquee>
+    <div class="yalda-ticker">
+  <div class="yalda-text">
+    🌸 میلاد باسعادت حضرت علی علیه‌السلام، اسوه‌ی ایمان، شجاعت و مهربانی، و روز پدر را به همه‌ی پدران عزیز تبریک می‌گویم 🌸
+  </div>
+</div>
+<style>
+.yalda-ticker {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  margin: 10px 0;
+}
+.yalda-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: move-text 13s linear infinite;
+  font-size: 15px;
+  font-weight: bold;
+  color: #1f5c46;
+}
+@keyframes move-text {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100vw);
+  }
+}
+</style>
 </div>
     <div class="random-card-wrapper">
         <div class="random-card-title">
