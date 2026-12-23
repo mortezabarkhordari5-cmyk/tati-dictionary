@@ -402,16 +402,26 @@ overflow: hidden;
             </button>
         </div>
     </div>
-    <div id="suggestModal" class="custom-modal">
+        <div id="suggestModal" class="custom-modal">
         <div class="modal-header"><h3>پیشنهاد واژه جدید</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
         <form action="https://formspree.io/f/xeaeklvn" method="POST">
             <input type="text" name="tati_word" placeholder="واژه تاتی (الزامی)" required style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
             <input type="text" name="farsi_word" placeholder="معنی فارسی (الزامی)" required style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
             <textarea name="description" placeholder="مثال، تلفظ یا توضیحات (اختیاری)..." style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; height:85px; font-family:inherit; border-radius:10px; border:1px solid #e6ded2; background:#fdfbf7;"></textarea>
-            <input type="text" name="sender_info" placeholder="نام شما یا روستای مربوطه (اختیاری)" style="width:100%; padding:11px; margin-bottom:12px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
-            <button type="submit" style="width:100%; padding:13px; background:linear-gradient(135deg, #2f7d5f, #1f5c46); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold; font-size:15px; font-family:inherit;">ارسال پیشنهاد </button>
+            <input type="text" name="sender_info" placeholder="نام شما یا روستای مربوطه (اختیاری)" style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
+            
+            <!-- فیلد انتخاب عکس -->
+            <div style="margin-bottom:12px; text-align:right;">
+                <label style="display:block; font-size:12.5px; color:#4a5a52; margin-bottom:4px; font-weight:700;">📷 افزودن تصویر واژه (اختیاری):</label>
+                <input type="file" id="tatiPhotoFile" accept="image/*" style="width:100%; padding:8px; border:1px dashed #2f7d5f; border-radius:10px; background:#f4fbf7; font-family:inherit; font-size:12px;">
+                <input type="hidden" name="لینک_تصویر" id="tatiPhotoUrl">
+                <div id="uploadStatusMsg" style="font-size:12px; margin-top:5px; font-weight:bold;"></div>
+            </div>
+
+            <button type="submit" id="submitBtnReal" style="width:100%; padding:13px; background:linear-gradient(135deg, #2f7d5f, #1f5c46); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold; font-size:15px; font-family:inherit;">ارسال پیشنهاد </button>
         </form>
     </div>
+    
     <div id="moreModal" class="custom-modal">
         <div id="list-view">
             <div class="sticky-modal-header">
@@ -635,7 +645,50 @@ overflow: hidden;
         }, 5000);
     });
 </script>
-</body>
+<script>
+    const fileInput = document.getElementById('tatiPhotoFile');
+    const hiddenUrl = document.getElementById('tatiPhotoUrl');
+    const statusMsg = document.getElementById('uploadStatusMsg');
+    const submitBtn = document.getElementById('submitBtnReal');
 
+    if (fileInput) {
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'در حال آپلود تصویر... ⏳';
+            statusMsg.style.color = '#b4552d';
+            statusMsg.innerText = 'لطفاً چند لحظه صبر کنید تا عکس بارگذاری شود...';
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            fetch('https://api.imgbb.com/1/upload?key=2d3cb5eb3a15dc2463e803d52cf431e7', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    hiddenUrl.value = data.data.url;
+                    statusMsg.style.color = '#1f5c46';
+                    statusMsg.innerText = '✅ تصویر با موفقیت بارگذاری شد!';
+                } else {
+                    statusMsg.style.color = '#b91c1c';
+                    statusMsg.innerText = 'خطا در بارگذاری تصویر، اما ثبت واژه بدون عکس ممکن است.';
+                }
+            })
+            .catch(() => {
+                statusMsg.style.color = '#b91c1c';
+                statusMsg.innerText = 'خطا در شبکه اینترنت هنگام آپلود عکس.';
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'ارسال پیشنهاد ';
+            });
+        });
+    }
+</script>    
 </body>
 </html>
