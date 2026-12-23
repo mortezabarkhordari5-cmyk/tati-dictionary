@@ -783,4 +783,54 @@ overflow: hidden;
     }
 </script>
 </body>
+    <script>
+    const workerUrl = 'https://autumn-hill-f524.mortezabarkhordari5.workers.dev/suggestions';
+
+    document.getElementById('suggestForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtnReal');
+        const responseMsg = document.getElementById('formResponseMsg');
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'در حال ارسال... ⏳';
+        responseMsg.style.color = '#b4552d';
+        responseMsg.innerText = '';
+
+        const payload = {
+            tati: document.getElementById('tati_word').value,
+            farsi: document.getElementById('farsi_word').value,
+            description: document.getElementById('description').value,
+            sender: document.getElementById('sender_info').value,
+            image_url: document.getElementById('tatiPhotoUrl').value
+        };
+
+        try {
+            const res = await fetch(workerUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+                responseMsg.style.color = '#1f5c46';
+                responseMsg.innerText = '✅ پیشنهاد شما با موفقیت ثبت شد. سپاس از همراهی‌تان!';
+                document.getElementById('suggestForm').reset();
+                document.getElementById('tatiPhotoUrl').value = '';
+                document.getElementById('uploadStatusMsg').innerText = '';
+                setTimeout(() => {
+                    closeAllModals();
+                    responseMsg.innerText = '';
+                }, 2000);
+            } else {
+                throw new Error('خطا در ثبت اطلاعات');
+            }
+        } catch (err) {
+            responseMsg.style.color = '#b91c1c';
+            responseMsg.innerText = '❌ خطا در ارسال. لطفاً دوباره تلاش کنید.';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'ارسال پیشنهاد';
+        }
+    });
+</script>
 </html>
