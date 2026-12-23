@@ -734,8 +734,8 @@ overflow: hidden;
         }
             const workerUrl = 'https://autumn-hill-f524.mortezabarkhordari5.workers.dev/suggestions';
 
-   document.getElementById('suggestForm').addEventListener('submit', async function(e) {
-    e.preventDefault();
+   document.getElementById('submitBtnReal').addEventListener('click', async function(e) {
+  e.preventDefault();
     const submitBtn = document.getElementById('submitBtnReal');
     const responseMsg = document.getElementById('formResponseMsg');
 
