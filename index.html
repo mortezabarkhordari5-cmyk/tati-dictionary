@@ -402,23 +402,24 @@ overflow: hidden;
             </button>
         </div>
     </div>
-        <div id="suggestModal" class="custom-modal">
+            <div id="suggestModal" class="custom-modal">
         <div class="modal-header"><h3>پیشنهاد واژه جدید</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
-        <form action="https://formspree.io/f/xeaeklvn" method="POST">
-            <input type="text" name="tati_word" placeholder="واژه تاتی (الزامی)" required style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
-            <input type="text" name="farsi_word" placeholder="معنی فارسی (الزامی)" required style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
-            <textarea name="description" placeholder="مثال، تلفظ یا توضیحات (اختیاری)..." style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; height:85px; font-family:inherit; border-radius:10px; border:1px solid #e6ded2; background:#fdfbf7;"></textarea>
-            <input type="text" name="sender_info" placeholder="نام شما یا روستای مربوطه (اختیاری)" style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
+        <form id="suggestForm">
+            <input type="text" id="tati_word" name="tati_word" placeholder="واژه تاتی (الزامی)" required style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
+            <input type="text" id="farsi_word" name="farsi_word" placeholder="معنی فارسی (الزامی)" required style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
+            <textarea id="description" name="description" placeholder="مثال، تلفظ یا توضیحات (اختیاری)..." style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; height:85px; font-family:inherit; border-radius:10px; border:1px solid #e6ded2; background:#fdfbf7;"></textarea>
+            <input type="text" id="sender_info" name="sender_info" placeholder="نام شما یا روستای مربوطه (اختیاری)" style="width:100%; padding:11px; margin-bottom:10px; box-sizing:border-box; border-radius:10px; border:1px solid #e6ded2; font-family:inherit; background:#fdfbf7;">
             
             <!-- فیلد انتخاب عکس -->
             <div style="margin-bottom:12px; text-align:right;">
                 <label style="display:block; font-size:12.5px; color:#4a5a52; margin-bottom:4px; font-weight:700;">📷 افزودن تصویر واژه (اختیاری):</label>
                 <input type="file" id="tatiPhotoFile" accept="image/*" style="width:100%; padding:8px; border:1px dashed #2f7d5f; border-radius:10px; background:#f4fbf7; font-family:inherit; font-size:12px;">
-                <input type="hidden" name="لینک_تصویر" id="tatiPhotoUrl">
+                <input type="hidden" id="tatiPhotoUrl">
                 <div id="uploadStatusMsg" style="font-size:12px; margin-top:5px; font-weight:bold;"></div>
             </div>
 
-            <button type="submit" id="submitBtnReal" style="width:100%; padding:13px; background:linear-gradient(135deg, #2f7d5f, #1f5c46); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold; font-size:15px; font-family:inherit;">ارسال پیشنهاد </button>
+            <button type="submit" id="submitBtnReal" style="width:100%; padding:13px; background:linear-gradient(135deg, #2f7d5f, #1f5c46); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold; font-size:15px; font-family:inherit;">ارسال پیشنهاد</button>
+            <div id="formResponseMsg" style="font-size:13px; margin-top:8px; font-weight:bold; text-align:center;"></div>
         </form>
     </div>
     
@@ -731,6 +732,54 @@ overflow: hidden;
                 });
             });
         });
+            const workerUrl = 'https://autumn-hill-f524.mortezabarkhordari5.workers.dev/suggestions';
+
+    document.getElementById('suggestForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submitBtnReal');
+        const responseMsg = document.getElementById('formResponseMsg');
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = 'در حال ارسال... ⏳';
+        responseMsg.style.color = '#b4552d';
+        responseMsg.innerText = '';
+
+        const payload = {
+            tati: document.getElementById('tati_word').value,
+            farsi: document.getElementById('farsi_word').value,
+            description: document.getElementById('description').value,
+            sender: document.getElementById('sender_info').value,
+            image_url: document.getElementById('tatiPhotoUrl').value
+        };
+
+        try {
+            const res = await fetch(workerUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (res.ok) {
+                responseMsg.style.color = '#1f5c46';
+                responseMsg.innerText = '✅ پیشنهاد شما با موفقیت ثبت شد. سپاس از همراهی‌تان!';
+                document.getElementById('suggestForm').reset();
+                document.getElementById('tatiPhotoUrl').value = '';
+                document.getElementById('uploadStatusMsg').innerText = '';
+                setTimeout(() => {
+                    closeAllModals();
+                    responseMsg.innerText = '';
+                }, 2000);
+            } else {
+                throw new Error('خطا در ثبت اطلاعات');
+            }
+        } catch (err) {
+            responseMsg.style.color = '#b91c1c';
+            responseMsg.innerText = '❌ خطا در ارسال. لطفاً دوباره تلاش کنید.';
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerText = 'ارسال پیشنهاد';
+        }
+    });
     }
 </script>
 </body>
