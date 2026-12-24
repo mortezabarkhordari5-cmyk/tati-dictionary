@@ -753,19 +753,19 @@ if (formElement) {
         responseMsg.style.color = '#b4552d';
         responseMsg.innerText = 'در حال ثبت پیشنهاد...';
 
-            const payload = {
+                        const payload = {
         'واژه تاتی': tatiVal,
         'معنی فارسی': farsiVal,
         'توضیحات': document.getElementById('description').value.trim(),
         'فرستنده': document.getElementById('sender_info').value.trim(),
         'لینک تصویر': document.getElementById('tatiPhotoUrl').value.trim(),
         '_subject': 'پیشنهاد واژه جدید - لغت‌نامه تاتی الموتی',
+        '_captcha': 'false',
         '_template': 'table',
         '_url': 'https://mortezabarkhordari5-cmyk.github.io/tati-dictionary/'
     };
 
-        try {
-            const res = await fetch('https://formsubmit.co/ajax/Mortezabarkhordari5@gmail.com', {
+        try {const res = await fetch('https://formsubmit.co/ajax/c6faf7bda362175024a07052051f3b6d', {
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json',
