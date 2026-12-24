@@ -727,17 +727,16 @@ overflow: hidden;
                     statusMsg.innerText = 'خطا در آپلود عکس، واژه بدون عکس ارسال خواهد شد.';
                 })
                 .finally(() => {
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = 'ارسال پیشنهاد ';
-                });
+                                    submitBtn.disabled = false;
+                submitBtn.innerText = 'ارسال پیشنهاد';
             });
-        }
-}
-            const workerUrl = 'https://autumn-hill-f524.mortezabarkhordari5.workers.dev/suggestions';
-document.getElementById('submitBtnReal').addEventListener('click', async function(e) {
-    const submitBtn = document.getElementById('submitBtnReal');
-    const responseMsg = document.getElementById('formResponseMsg');
+        });
+    }
 
+    const workerUrl = 'https://autumn-hill-f524.mortezabarkhordari5.workers.dev/suggestions';
+    document.getElementById('submitBtnReal').addEventListener('click', async function(e) {
+        e.preventDefault();
+        const responseMsg = document.getElementById('formResponseMsg');
     submitBtn.disabled = true;
     submitBtn.innerText = 'در حال ارسال... ⏳';
     responseMsg.style.color = '#b4552d';
