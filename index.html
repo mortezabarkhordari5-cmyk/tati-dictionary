@@ -733,7 +733,7 @@ overflow: hidden;
         });
     }
 
-    const workerUrl = 'https://script.google.com/macros/s/AKfycbxRNlqXbI4HfD2sSwoL_LF17cPUomwrUA1VREp9up23EZ1O6no3F9vQXCnmeJS1kxdxig/exec';
+        const workerUrl = 'https://script.google.com/macros/s/AKfycbxRNlqXbI4HfD2sSwoL_LF17cPUomwrUA1VREp9up23EZ1O6no3F9vQXCnmeJS1kxdxig/exec';
     document.getElementById('submitBtnReal').addEventListener('click', async function(e) {
         e.preventDefault();
 
@@ -760,28 +760,30 @@ overflow: hidden;
             image_url: document.getElementById('tatiPhotoUrl').value.trim()
         };
 
-            try {
-        const res = await fetch(workerUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            body: JSON.stringify(payload)
-        });
+        try {
+            // استفاده از ارسال فرم استاندارد برای دور زدن محدودیت CORS در گوگل اسکریپت
+            await fetch(workerUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify(payload)
+            });
 
+            responseMsg.style.color = '#1f5c46';
+            responseMsg.innerText = '✅ پیشنهاد شما با موفقیت ثبت شد. سپاس از همراهی‌تان!';
+            document.getElementById('suggestForm').reset();
+            const photoUrlInput = document.getElementById('tatiPhotoUrl');
+            if (photoUrlInput) photoUrlInput.value = '';
+            const uploadMsg = document.getElementById('uploadStatusMsg');
+            if (uploadMsg) uploadMsg.innerText = '';
             
-              if (true) {
-                responseMsg.style.color = '#1f5c46';
-                responseMsg.innerText = '✅ پیشنهاد شما با موفقیت ثبت شد. سپاس از همراهی‌تان!';
-                document.getElementById('suggestForm').reset();
-                const photoUrlInput = document.getElementById('tatiPhotoUrl');
-                if (photoUrlInput) photoUrlInput.value = '';
-                const uploadMsg = document.getElementById('uploadStatusMsg');
-                if (uploadMsg) uploadMsg.innerText = '';
-                
-                setTimeout(() => {
-                    if (typeof closeAllModals === 'function') closeAllModals();
-                    responseMsg.innerText = '';
-                }, 2500);
-                  }
+            setTimeout(() => {
+                if (typeof closeAllModals === 'function') closeAllModals();
+                responseMsg.innerText = '';
+            }, 2500);
+
         } catch (err) {
             console.error('Submit error:', err);
             responseMsg.style.color = '#b91c1c';
