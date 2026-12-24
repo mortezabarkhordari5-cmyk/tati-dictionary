@@ -418,9 +418,10 @@ overflow: hidden;
                 <div id="uploadStatusMsg" style="font-size:12px; margin-top:5px; font-weight:bold;"></div>
             </div>
 <div style="text-align: center; margin: 10px 0;">
-    <a href="https://ble.ir/MortezaBarkhordarii" target="_blank" style="display: inline-block; padding: 9px 16px; background-color: #1f5c46; color: white; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold;">
-        💬 ارسال پیشنهاد در پیام‌رسان بله
-    </a>
+    <button type="button" onclick="sendViaBale()" style="width: 100%; padding: 11px; background-color: #1f5c46; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <span>💬</span>
+        <span>ارسال سریع از طریق پیام‌رسان بله</span>
+    </button>
 </div>
             <button type="submit" id="submitBtnReal" style="width:100%; padding:13px; background:linear-gradient(135deg, #2f7d5f, #1f5c46); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold; font-size:15px; font-family:inherit;">ارسال پیشنهاد</button>
             <div id="formResponseMsg" style="font-size:13px; margin-top:8px; font-weight:bold; text-align:center;"></div>
@@ -776,6 +777,44 @@ if (formElement) {
             responseMsg.innerHTML = '✅ ایمیل باز شد.<br>اگر ایمیل ندارید، متن کپی شد؛ می‌توانید در <a href="https://ble.ir/MortezaBarkhordarii" target="_blank" style="color:#007acc; font-weight:bold; text-decoration:underline;">پیام‌رسان بله</a> بفرستید.';
         }
     });
+}
+         function sendViaBale() {
+    const tati = (document.getElementById('tati_word')?.value || '').trim();
+    const farsi = (document.getElementById('farsi_word')?.value || '').trim();
+    const desc = (document.getElementById('description')?.value || '').trim();
+    const sender = (document.getElementById('sender_info')?.value || '').trim();
+    const photo = (document.getElementById('tatiPhotoUrl')?.value || '').trim();
+
+    let text = `سلام، پیشنهاد واژه برای لغت‌نامه تاتی الموتی:\n`;
+    if (tati) text += `واژه تاتی: ${tati}\n`;
+    if (farsi) text += `معنی فارسی: ${farsi}\n`;
+    if (desc) text += `توضیحات: ${desc}\n`;
+    if (sender) text += `فرستنده: ${sender}\n`;
+    if (photo && photo !== '') text += `عکس: ${photo}\n`;
+
+    // کپی خودکار متن در حافظه گوشی
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text);
+    }
+
+    const responseMsg = document.getElementById('formResponseMsg');
+    if (responseMsg) {
+        responseMsg.style.color = '#1f5c46';
+        responseMsg.innerHTML = '✅ متن پیشنهاد کپی شد. در حال باز کردن بله...';
+    }
+
+    // هدایت مستقیم به صفحه چت در اپلیکیشن بله
+    const username = 'MortezaBarkhordarii';
+    const appUrl = `bale://chat?uid=${username}`;
+    const webUrl = `https://ble.ir/${username}`;
+
+    // باز کردن مستقیم برنامه
+    window.location.href = appUrl;
+
+    // اگر برنامه نصب نبود، بعد از یک ثانیه سایت باز شود
+    setTimeout(function() {
+        window.location.href = webUrl;
+    }, 1200);
 }
 </script>
 </body>
