@@ -734,69 +734,42 @@ overflow: hidden;
     const formElement = document.getElementById('suggestForm');
 
 if (formElement) {
-    formElement.addEventListener('submit', async function(e) {
+    formElement.addEventListener('submit', function(e) {
         e.preventDefault();
 
         const tatiVal = document.getElementById('tati_word').value.trim();
-        const farsiVal = document.getElementById('farsi_word').value.trim();
+        const farsival = document.getElementById('farsi_word').value.trim();
+        const description = document.getElementById('description').value.trim();
+        const senderInfo = document.getElementById('sender_info').value.trim();
+        const tatiPhotoUrl = document.getElementById('tatiPhotoUrl').value.trim();
         const responseMsg = document.getElementById('formResponseMsg');
-        const submitBtn = document.getElementById('submitBtnReal');
 
-        if (!tatiVal || !farsiVal) {
-            responseMsg.style.color = '#b91c1c';
-            responseMsg.innerText = '⚠️ لطفاً واژه تاتی و معنی فارسی را وارد کنید.';
+        if (!tatiVal || !farsival) {
+            if (responseMsg) {
+                responseMsg.style.color = '#b91c1c';
+                responseMsg.innerText = '⚠️ لطفاً واژه تاتی و معنی فارسی را وارد کنید.';
+            }
             return;
         }
 
-        submitBtn.disabled = true;
-        submitBtn.innerText = 'در حال ارسال... ⏳';
-        responseMsg.style.color = '#b4552d';
-        responseMsg.innerText = 'در حال ثبت پیشنهاد...';
+        // ایمیل شما
+        const myEmail = "Mortezabarkhordari5@gmail.com"; 
 
-                        const payload = {
-        'واژه تاتی': tatiVal,
-        'معنی فارسی': farsiVal,
-        'توضیحات': document.getElementById('description').value.trim(),
-        'فرستنده': document.getElementById('sender_info').value.trim(),
-        'لینک تصویر': document.getElementById('tatiPhotoUrl').value.trim(),
-        '_subject': 'پیشنهاد واژه جدید - لغت‌نامه تاتی الموتی',
-        '_captcha': 'false',
-        '_template': 'table',
-        '_url': 'https://mortezabarkhordari5-cmyk.github.io/tati-dictionary/'
-    };
+        const subject = encodeURIComponent(`پیشنهاد واژه جدید - لغت‌نامه تاتی الموتی: ${tatiVal}`);
+        const body = encodeURIComponent(
+            `واژه تاتی: ${tatiVal}\n` +
+            `معنی فارسی: ${farsival}\n` +
+            `توضیحات: ${description || 'ندارد'}\n` +
+            `فرستنده: ${senderInfo || 'ناشناس'}\n` +
+            `لینک تصویر: ${tatiPhotoUrl || 'ندارد'}`
+        );
 
-        try {const res = await fetch('https://formsubmit.co/ajax/c6faf7bda362175024a07052051f3b6d', {
-                method: 'POST',
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify(payload)
-            });
-
-            if (res.ok) {
-                responseMsg.style.color = '#1f5c46';
-                responseMsg.innerText = '✅ پیشنهاد شما با موفقیت ثبت شد. سپاس از همراهی‌تان!';
-                formElement.reset();
-                const photoUrlInput = document.getElementById('tatiPhotoUrl');
-                if (photoUrlInput) photoUrlInput.value = '';
-                const uploadMsg = document.getElementById('uploadStatusMsg');
-                if (uploadMsg) uploadMsg.innerText = '';
-                
-                setTimeout(() => {
-                    if (typeof closeAllModals === 'function') closeAllModals();
-                    responseMsg.innerText = '';
-                }, 2500);
-            } else {
-                throw new Error('خطا در پاسخ سرویس');
-            }
-        } catch (err) {
-            console.error('Submit error:', err);
-            responseMsg.style.color = '#b91c1c';
-            responseMsg.innerText = '❌ خطا: ' + (err.message || err);
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerText = 'ارسال پیشنهاد';
+        // باز کردن برنامه ایمیل کاربر بدون نیاز به فیلترشکن
+        window.location.href = `mailto:${myEmail}?subject=${subject}&body=${body}`;
+        
+        if (responseMsg) {
+            responseMsg.style.color = '#1f5c46';
+            responseMsg.innerText = '✅ اپلیکیشن ایمیل باز شد. لطفاً ایمیل را ارسال کنید.';
         }
     });
 }
