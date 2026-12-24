@@ -417,12 +417,7 @@ overflow: hidden;
                 <input type="hidden" id="tatiPhotoUrl">
                 <div id="uploadStatusMsg" style="font-size:12px; margin-top:5px; font-weight:bold;"></div>
             </div>
-<div style="text-align: center; margin: 10px 0;">
-    <button type="button" onclick="sendViaBale()" style="width: 100%; padding: 11px; background-color: #1f5c46; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
-        <span>💬</span>
-        <span>ارسال سریع از طریق پیام‌رسان بله</span>
-    </button>
-</div>
+
             <button type="submit" id="submitBtnReal" style="width:100%; padding:13px; background:linear-gradient(135deg, #2f7d5f, #1f5c46); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold; font-size:15px; font-family:inherit;">ارسال پیشنهاد</button>
             <div id="formResponseMsg" style="font-size:13px; margin-top:8px; font-weight:bold; text-align:center;"></div>
         </form>
@@ -736,86 +731,74 @@ overflow: hidden;
         });
     }
 
+    const workerUrl = 'https://autumn-hill-f524.mortezabarkhordari5.workers.dev/suggestions';
     const formElement = document.getElementById('suggestForm');
 
-if (formElement) {
-    formElement.addEventListener('submit', function(e) {
-        e.preventDefault();
+    if (formElement) {
+        formElement.addEventListener('submit', async function(e) {
+            e.preventDefault();
 
-        const tatiVal = document.getElementById('tati_word').value.trim();
-        const farsival = document.getElementById('farsi_word').value.trim();
-        const description = document.getElementById('description').value.trim();
-        const senderInfo = document.getElementById('sender_info').value.trim();
-        const tatiPhotoUrl = document.getElementById('tatiPhotoUrl').value.trim();
-        const responseMsg = document.getElementById('formResponseMsg');
+            const tatiVal = document.getElementById('tati_word').value.trim();
+            const farsiVal = document.getElementById('farsi_word').value.trim();
+            const responseMsg = document.getElementById('formResponseMsg');
+            const submitBtn = document.getElementById('submitBtnReal');
 
-        if (!tatiVal || !farsival) {
-            if (responseMsg) {
+            if (!tatiVal || !farsiVal) {
                 responseMsg.style.color = '#b91c1c';
                 responseMsg.innerText = '⚠️ لطفاً واژه تاتی و معنی فارسی را وارد کنید.';
+                return;
             }
-            return;
-        }
 
-        // ایمیل شما
-        const myEmail = "Mortezabarkhordari5@gmail.com"; 
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'در حال ارسال... ⏳';
+            responseMsg.style.color = '#b4552d';
+            responseMsg.innerText = 'در حال ثبت پیشنهاد...';
 
-        const subject = encodeURIComponent(`پیشنهاد واژه جدید - لغت‌نامه تاتی الموتی: ${tatiVal}`);
-        const body = encodeURIComponent(
-            `واژه تاتی: ${tatiVal}\n` +
-            `معنی فارسی: ${farsival}\n` +
-            `توضیحات: ${description || 'ندارد'}\n` +
-            `فرستنده: ${senderInfo || 'ناشناس'}\n` +
-            `لینک تصویر: ${tatiPhotoUrl || 'ندارد'}`
-        );
+            const payload = {
+                tati: tatiVal,
+                farsi: farsiVal,
+                description: document.getElementById('description').value.trim(),
+                sender: document.getElementById('sender_info').value.trim(),
+                image_url: document.getElementById('tatiPhotoUrl').value.trim()
+            };
 
-        // باز کردن برنامه ایمیل کاربر بدون نیاز به فیلترشکن
-        window.location.href = `mailto:${myEmail}?subject=${subject}&body=${body}`;
-        
-        if (responseMsg) {
-            responseMsg.style.color = '#1f5c46';
-            responseMsg.innerHTML = '✅ ایمیل باز شد.<br>اگر ایمیل ندارید، متن کپی شد؛ می‌توانید در <a href="https://ble.ir/MortezaBarkhordarii" target="_blank" style="color:#007acc; font-weight:bold; text-decoration:underline;">پیام‌رسان بله</a> بفرستید.';
-        }
-    });
-}
-         function sendViaBale() {
-    const tati = (document.getElementById('tati_word')?.value || '').trim();
-    const farsi = (document.getElementById('farsi_word')?.value || '').trim();
-    const desc = (document.getElementById('description')?.value || '').trim();
-    const sender = (document.getElementById('sender_info')?.value || '').trim();
-    const photo = (document.getElementById('tatiPhotoUrl')?.value || '').trim();
+            try {
+                const res = await fetch(workerUrl, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: { 
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
 
-    let text = `سلام، پیشنهاد واژه برای لغت‌نامه تاتی الموتی:\n`;
-    if (tati) text += `واژه تاتی: ${tati}\n`;
-    if (farsi) text += `معنی فارسی: ${farsi}\n`;
-    if (desc) text += `توضیحات: ${desc}\n`;
-    if (sender) text += `فرستنده: ${sender}\n`;
-    if (photo && photo !== '') text += `عکس: ${photo}\n`;
-
-    // کپی خودکار متن در حافظه گوشی
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text);
+                if (res.ok) {
+                    responseMsg.style.color = '#1f5c46';
+                    responseMsg.innerText = '✅ پیشنهاد شما با موفقیت ثبت شد. سپاس از همراهی‌تان!';
+                    formElement.reset();
+                    const photoUrlInput = document.getElementById('tatiPhotoUrl');
+                    if (photoUrlInput) photoUrlInput.value = '';
+                    const uploadMsg = document.getElementById('uploadStatusMsg');
+                    if (uploadMsg) uploadMsg.innerText = '';
+                    
+                    setTimeout(() => {
+                        if (typeof closeAllModals === 'function') closeAllModals();
+                        responseMsg.innerText = '';
+                    }, 2500);
+                } else {
+                    const resultText = await res.text();
+                    throw new Error(resultText || 'خطا در سرور');
+                }
+            } catch (err) {
+                console.error('Submit error:', err);
+                responseMsg.style.color = '#b91c1c';
+                responseMsg.innerText = '❌ خطا در ارسال. لطفاً اینترنت را بررسی کنید.';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'ارسال پیشنهاد';
+            }
+        });
     }
-
-    const responseMsg = document.getElementById('formResponseMsg');
-    if (responseMsg) {
-        responseMsg.style.color = '#1f5c46';
-        responseMsg.innerHTML = '✅ متن پیشنهاد کپی شد. در حال باز کردن بله...';
-    }
-
-    // هدایت مستقیم به صفحه چت در اپلیکیشن بله
-    const username = 'MortezaBarkhordarii';
-    const appUrl = `bale://chat?uid=${username}`;
-    const webUrl = `https://ble.ir/${username}`;
-
-    // باز کردن مستقیم برنامه
-    window.location.href = appUrl;
-
-    // اگر برنامه نصب نبود، بعد از یک ثانیه سایت باز شود
-    setTimeout(function() {
-        window.location.href = webUrl;
-    }, 1200);
-}
 </script>
 </body>
 </html>
