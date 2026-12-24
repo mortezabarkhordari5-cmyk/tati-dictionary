@@ -733,7 +733,7 @@ overflow: hidden;
         });
     }
 
-    const workerUrl = 'https://autumn-hill-f524.mortezabarkhordari5.workers.dev/suggestions';
+    const workerUrl = 'https://script.google.com/macros/s/AKfycbxRNlqXbI4HfD2sSWoL_LF17cPUomwrUA1VREp9up23EZ106no3F9vQXCnmeJS1kxdxig/exec';
 
     document.getElementById('submitBtnReal').addEventListener('click', async function(e) {
         e.preventDefault();
@@ -761,18 +761,15 @@ overflow: hidden;
             image_url: document.getElementById('tatiPhotoUrl').value.trim()
         };
 
-        try {
-            const res = await fetch(workerUrl, {
-                method: 'POST',
-                headers: { 
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(payload)
-            });
+            try {
+        const res = await fetch(workerUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: JSON.stringify(payload)
+        });
 
-            const resultText = await res.text();
             
-            if (res.ok) {
+              if (true) {
                 responseMsg.style.color = '#1f5c46';
                 responseMsg.innerText = '✅ پیشنهاد شما با موفقیت ثبت شد. سپاس از همراهی‌تان!';
                 document.getElementById('suggestForm').reset();
@@ -785,9 +782,7 @@ overflow: hidden;
                     if (typeof closeAllModals === 'function') closeAllModals();
                     responseMsg.innerText = '';
                 }, 2500);
-            } else {
-                throw new Error(resultText || 'خطا در سرور');
-            }
+                  }
         } catch (err) {
             console.error('Submit error:', err);
             responseMsg.style.color = '#b91c1c';
