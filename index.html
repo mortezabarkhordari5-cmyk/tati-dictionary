@@ -753,15 +753,16 @@ if (formElement) {
         responseMsg.style.color = '#b4552d';
         responseMsg.innerText = 'در حال ثبت پیشنهاد...';
 
-        const payload = {
-            'واژه تاتی': tatiVal,
-            'معنی فارسی': farsiVal,
-            'توضیحات': document.getElementById('description').value.trim(),
-            'فرستنده': document.getElementById('sender_info').value.trim(),
-            'لینک تصویر': document.getElementById('tatiPhotoUrl').value.trim(),
-            '_subject': 'پیشنهاد واژه جدید - لغت‌نامه تاتی الموتی',
-            '_template': 'table'
-        };
+            const payload = {
+        'واژه تاتی': tatiVal,
+        'معنی فارسی': farsiVal,
+        'توضیحات': document.getElementById('description').value.trim(),
+        'فرستنده': document.getElementById('sender_info').value.trim(),
+        'لینک تصویر': document.getElementById('tatiPhotoUrl').value.trim(),
+        '_subject': 'پیشنهاد واژه جدید - لغت‌نامه تاتی الموتی',
+        '_template': 'table',
+        '_url': 'https://mortezabarkhordari5-cmyk.github.io/tati-dictionary/'
+    };
 
         try {
             const res = await fetch('https://formsubmit.co/ajax/Mortezabarkhordari5@gmail.com', {
@@ -792,7 +793,7 @@ if (formElement) {
         } catch (err) {
             console.error('Submit error:', err);
             responseMsg.style.color = '#b91c1c';
-            responseMsg.innerText = '❌ خطا در ارسال. لطفاً اینترنت را بررسی کنید.';
+            responseMsg.innerText = '❌ خطا: ' + (err.message || err);
         } finally {
             submitBtn.disabled = false;
             submitBtn.innerText = 'ارسال پیشنهاد';
