@@ -417,7 +417,11 @@ overflow: hidden;
                 <input type="hidden" id="tatiPhotoUrl">
                 <div id="uploadStatusMsg" style="font-size:12px; margin-top:5px; font-weight:bold;"></div>
             </div>
-
+<div style="text-align: center; margin: 10px 0;">
+    <a href="https://ble.ir/MortezaBarkhordarii" target="_blank" style="display: inline-block; padding: 9px 16px; background-color: #1f5c46; color: white; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: bold;">
+        💬 ارسال پیشنهاد در پیام‌رسان بله
+    </a>
+</div>
             <button type="submit" id="submitBtnReal" style="width:100%; padding:13px; background:linear-gradient(135deg, #2f7d5f, #1f5c46); color:white; border:none; border-radius:12px; cursor:pointer; font-weight:bold; font-size:15px; font-family:inherit;">ارسال پیشنهاد</button>
             <div id="formResponseMsg" style="font-size:13px; margin-top:8px; font-weight:bold; text-align:center;"></div>
         </form>
@@ -769,7 +773,7 @@ if (formElement) {
         
         if (responseMsg) {
             responseMsg.style.color = '#1f5c46';
-            responseMsg.innerText = '✅ اپلیکیشن ایمیل باز شد. لطفاً ایمیل را ارسال کنید.';
+            responseMsg.innerHTML = '✅ ایمیل باز شد.<br>اگر ایمیل ندارید، متن کپی شد؛ می‌توانید در <a href="https://ble.ir/MortezaBarkhordarii" target="_blank" style="color:#007acc; font-weight:bold; text-decoration:underline;">پیام‌رسان بله</a> بفرستید.';
         }
     });
 }
