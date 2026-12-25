@@ -172,13 +172,23 @@ tbody td:last-child {
         .overlay {
             display: none; position: fixed; inset: 0; z-index: 10001;
             background: rgba(24,32,28,.55); backdrop-filter: blur(4px);
-        }
         .custom-modal {
-            display: none; position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%);
-            z-index: 10002; width: min(92vw, 520px); max-height: 85vh; background: var(--paper-2);
-            border-radius: 20px; padding: 18px; overflow-y: auto; text-align: right;
-            box-shadow: var(--shadow-lg); font-family: inherit; border: 1px solid var(--line);
-        }
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    padding: 16px;
+    background: #ffffff;
+    z-index: 10002;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
         .modal-header {
             display: flex; justify-content: space-between; align-items: center;
             border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px;
