@@ -832,26 +832,28 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeAlbumModal = document.getElementById("closeAlbumModal");
     const albumContainer = document.getElementById("albumContainer");
 
-            function openAlbum() {
+    function openAlbum() {
         if (albumContainer) {
             albumContainer.innerHTML = "";
             alamutAlbumData.forEach(item => {
                 const card = document.createElement("div");
                 card.style.cssText = "border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);";
-                
-                const imgTag = item.image ? `<img src="${item.image}" alt="تصویر الموت" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">` : '';
-
                 card.innerHTML = `
-                    ${imgTag}
-                    <p style="margin: 0; font-weight: 700; color: var(--ink);">👤 فرستنده: ${item.sender || 'ناشناس'}</p>
-                    <p style="margin: 0; color: var(--forest-2);">📍 روستا: ${item.village || 'نامشخص'}</p>
-                    <p style="margin: 0; color: var(--ink-soft); font-size: 0.9em;">💬 ${item.caption || ''}</p>
+                    <img src="${item.image}" alt="تصویر" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    <p style="margin: 0; font-weight: 700; color: var(--ink);">👤 فرستنده: ${item.sender}</p>
+                    <p style="margin: 0; color: var(--forest-2);">📍 روستا: ${item.village}</p>
+                    <p style="margin: 0; color: var(--ink-soft); font-size: 0.9em;">💬 ${item.caption}</p>
                 `;
                 albumContainer.appendChild(card);
             });
         }
         if (albumModal) albumModal.style.display = "block";
         if (albumOverlay) albumOverlay.style.display = "block";
+    }
+
+    function closeAlbum() {
+        if (albumModal) albumModal.style.display = "none";
+        if (albumOverlay) albumOverlay.style.display = "none";
     }
 
     if (albumBtn) albumBtn.addEventListener("click", openAlbum);
