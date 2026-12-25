@@ -812,13 +812,13 @@ overflow: hidden;
       // داده‌های نمونه برای آلبوم الموت
 const alamutAlbumData = [
     {
-        image: "https://via.placeholder.com/500x300?text=Alamut+Nature+1",
+        image:    image: "images/andej.jpg",
         sender: "علی صفری",
         village: "روستای گازرخان",
         caption: "نمایی زیبا از قلعه الموت"
     },
     {
-        image: "https://via.placeholder.com/500x300?text=Alamut+Nature+2",
+        image:    image: "images/andej.jpg",
         sender: "زهرا الموتی",
         village: "روستای اندج",
         caption: "طبیعت بکر روستای اندج"
@@ -832,7 +832,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeAlbumModal = document.getElementById("closeAlbumModal");
     const albumContainer = document.getElementById("albumContainer");
 
-        function openAlbum() {
+            function openAlbum() {
         if (albumContainer) {
             albumContainer.innerHTML = "";
             alamutAlbumData.forEach(item => {
@@ -850,6 +850,11 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 `;
                 albumContainer.appendChild(card);
+            });
+        }
+        if (albumModal) albumModal.style.display = "block";
+        if (albumOverlay) albumOverlay.style.display = "block";
+    }
             });
         }
         if (albumModal) albumModal.style.display = "block";
