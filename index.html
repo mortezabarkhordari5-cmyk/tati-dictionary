@@ -405,6 +405,19 @@ overflow: hidden;
             </button>
         </div>
     </div>
+ <!-- مودال آلبوم الموت -->
+<div id="alamutAlbumOverlay" class="overlay" style="display: none;"></div>
+<div id="alamutAlbumModal" class="custom-modal" style="display: none; direction: rtl;">
+    <div class="modal-header">
+        <h3 style="margin: 0; color: var(--forest);">🖼️ آلبوم تصاویر الموت</h3>
+        <button id="closeAlbumModal" class="close-btn">&times;</button>
+    </div>
+    <div style="padding: 15px 0; max-height: 60vh; overflow-y: auto;">
+        <div id="albumContainer" style="display: flex; flex-direction: column; gap: 15px;">
+            <!-- تصاویر به صورت داینامیک اینجا بارگذاری می‌شوند -->
+        </div>
+    </div>
+</div>   
             <div id="suggestModal" class="custom-modal">
         <div class="modal-header"><h3>پیشنهاد واژه جدید</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
         <form id="suggestForm">
@@ -796,6 +809,57 @@ overflow: hidden;
             submitBtn.innerText = 'ارسال پیشنهاد';
         }
     });
+      // داده‌های نمونه برای آلبوم الموت
+const alamutAlbumData = [
+    {
+        image: "https://via.placeholder.com/500x300?text=Alamut+Nature+1",
+        sender: "علی برخورداری",
+        village: "روستای گازرخان",
+        caption: "نمایی زیبا از قلعه الموت"
+    },
+    {
+        image: "https://via.placeholder.com/500x300?text=Alamut+Nature+2",
+        sender: "زهرا الموتی",
+        village: "روستای اندج",
+        caption: "طبیعت بکر روستای اندج"
+    }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+    const albumBtn = document.getElementById("albumBtn");
+    const albumModal = document.getElementById("alamutAlbumModal");
+    const albumOverlay = document.getElementById("alamutAlbumOverlay");
+    const closeAlbumModal = document.getElementById("closeAlbumModal");
+    const albumContainer = document.getElementById("albumContainer");
+
+    function openAlbum() {
+        if (albumContainer) {
+            albumContainer.innerHTML = "";
+            alamutAlbumData.forEach(item => {
+                const card = document.createElement("div");
+                card.style.cssText = "border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);";
+                card.innerHTML = `
+                    <img src="${item.image}" alt="تصویر" style="width: 100%; height: 180px; object-fit: cover; border-radius: 8px;">
+                    <p style="margin: 0; font-weight: 700; color: var(--ink);">👤 فرستنده: ${item.sender}</p>
+                    <p style="margin: 0; color: var(--forest-2);">📍 روستا: ${item.village}</p>
+                    <p style="margin: 0; color: var(--ink-soft); font-size: 0.9em;">💬 ${item.caption}</p>
+                `;
+                albumContainer.appendChild(card);
+            });
+        }
+        if (albumModal) albumModal.style.display = "block";
+        if (albumOverlay) albumOverlay.style.display = "block";
+    }
+
+    function closeAlbum() {
+        if (albumModal) albumModal.style.display = "none";
+        if (albumOverlay) albumOverlay.style.display = "none";
+    }
+
+    if (albumBtn) albumBtn.addEventListener("click", openAlbum);
+    if (closeAlbumModal) closeAlbumModal.addEventListener("click", closeAlbum);
+    if (albumOverlay) albumOverlay.addEventListener("click", closeAlbum);
+});
 </script>
 </body>
 </html>
