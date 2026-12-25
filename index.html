@@ -809,19 +809,20 @@ overflow: hidden;
             submitBtn.innerText = 'ارسال پیشنهاد';
         }
     });
-      // داده‌های نمونه برای آلبوم الموت
+      
+                 // داده‌های آلبوم الموت
 const alamutAlbumData = [
     {
-        image:    image: "images/andej.jpg",
+        image: "images/ghaleh-alamut.jpg",
         sender: "علی صفری",
-        village: "روستای گازرخان",
-        caption: "نمایی زیبا از قلعه الموت"
+        village: "قلعه الموت",
+        caption: "نمایی زیبا از قلعه تاریخی الموت"
     },
     {
-        image:    image: "images/andej.jpg",
+        image: "images/andej.jpg",
         sender: "زهرا الموتی",
         village: "روستای اندج",
-        caption: "طبیعت بکر روستای اندج"
+        caption: "طبیعت بکر و صخره‌های روستای اندج"
     }
 ];
 
@@ -832,33 +833,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeAlbumModal = document.getElementById("closeAlbumModal");
     const albumContainer = document.getElementById("albumContainer");
 
-            function openAlbum() {
-        if (albumContainer) {
-            albumContainer.innerHTML = "";
-            alamutAlbumData.forEach(item => {
-                const card = document.createElement("div");
-                card.style.cssText = "border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; background: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: right; margin-bottom: 14px; overflow: hidden;";
-                
-                card.innerHTML = `
-                    <div style="width: 100%; height: 190px; border-radius: 10px; overflow: hidden; background: #f1f5f9; margin-bottom: 10px;">
-                        <img src="${item.image}" alt="${item.caption || 'تصویر الموت'}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.onerror=null; this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;font-size:12px;\\'>تصویر یافت نشد</div>';">
-                    </div>
-                    <div style="padding: 2px 4px;">
-                        <p style="margin: 0 0 4px 0; font-weight: bold; font-size: 14px; color: #1e293b;">${item.caption || ''}</p>
-                        <p style="margin: 0 0 2px 0; font-size: 12px; color: #64748b;">📍 <strong>مکان:</strong> ${item.village || ''}</p>
-                        <p style="margin: 0; font-size: 12px; color: #64748b;">👤 <strong>ارسال‌کننده:</strong> ${item.sender || ''}</p>
-                    </div>
-                `;
-                albumContainer.appendChild(card);
-            });
-        }
-        if (albumModal) albumModal.style.display = "block";
-        if (albumOverlay) albumOverlay.style.display = "block";
-    }
-            });
-        }
-        if (albumModal) albumModal.style.display = "block";
-        if (albumOverlay) albumOverlay.style.display = "block";
+    function openAlbum() {
+        if (!albumContainer || !albumModal || !albumOverlay) return;
+
+        albumContainer.innerHTML = "";
+        alamutAlbumData.forEach(item => {
+            const card = document.createElement("div");
+            card.style.cssText = "border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; background: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: right; margin-bottom: 14px; overflow: hidden;";
+            
+            card.innerHTML = `
+                <div style="width: 100%; height: 190px; border-radius: 10px; overflow: hidden; background: #f1f5f9; margin-bottom: 10px;">
+                    <img src="${item.image}" alt="${item.caption || 'تصویر الموت'}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.onerror=null; this.parentElement.innerHTML='<div style=\\'display:flex;align-items:center;justify-content:center;height:100%;color:#94a3b8;font-size:12px;\\'>تصویر یافت نشد</div>';">
+                </div>
+                <div style="padding: 2px 4px;">
+                    <p style="margin: 0 0 4px 0; font-weight: bold; font-size: 14px; color: #1e293b;">${item.caption || ''}</p>
+                    <p style="margin: 0 0 2px 0; font-size: 12px; color: #64748b;">📍 <strong>مکان:</strong> ${item.village || ''}</p>
+                    <p style="margin: 0; font-size: 12px; color: #64748b;">👤 <strong>ارسال‌کننده:</strong> ${item.sender || ''}</p>
+                </div>
+            `;
+            albumContainer.appendChild(card);
+        });
+
+        albumModal.style.display = "block";
+        albumOverlay.style.display = "block";
     }
 
     function closeAlbum() {
@@ -873,4 +870,4 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 </body>
 </html>
-          
+ 
