@@ -853,10 +853,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (albumModal) albumModal.style.display = "block";
         if (albumOverlay) albumOverlay.style.display = "block";
     }
-function closeAlbum() {
-  if (albumModal) albumModal.style.display = "none";
-  if (albumOverlay) albumOverlay.style.display = "none";
-}
+
     if (albumBtn) albumBtn.addEventListener("click", openAlbum);
     if (closeAlbumModal) closeAlbumModal.addEventListener("click", closeAlbum);
     if (albumOverlay) albumOverlay.addEventListener("click", closeAlbum);
