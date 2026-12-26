@@ -419,10 +419,10 @@ overflow: hidden;
         </div>
     </div>
 </div>   
-            <!-- پنجره بزرگ‌نمایی تمام‌صفحه تصویر (Lightbox) -->
-    <div id="imageLightbox" onclick="closeImagePreview()" style="display: none; position: fixed; inset: 0; z-index: 30000; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; padding: 0; cursor: zoom-out;">
-        <button onclick="closeImagePreview()" style="position: absolute; top: 16px; left: 16px; z-index: 30001; background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.3); color: #fff; width: 42px; height: 42px; border-radius: 50%; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
-        <img id="lightboxImg" src="" alt="بزرگ‌نمایی تصویر" style="width: 100vw; height: 100vh; max-width: 100%; max-height: 100%; border-radius: 0; object-fit: contain; box-shadow: none;" onclick="event.stopPropagation()">
+                <!-- پنجره نمایش استاندارد تصویر -->
+    <div id="imageLightbox" onclick="closeImagePreview()" style="display: none; position: fixed; inset: 0; z-index: 30000; background: rgba(0,0,0,0.92); align-items: center; justify-content: center; padding: 0; cursor: zoom-out;">
+        <button onclick="closeImagePreview()" style="position: absolute; top: 18px; left: 18px; z-index: 30001; background: rgba(255,255,255,0.2); border: none; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center;">&times;</button>
+        <img id="lightboxImg" src="" alt="تصویر الموت" style="width: 100vw; max-height: 80vh; object-fit: contain; display: block;" onclick="event.stopPropagation()">
     </div>
             <div id="suggestModal" class="custom-modal">
         <div class="modal-header"><h3>پیشنهاد واژه جدید</h3><button class="close-btn" onclick="closeAllModals()">&times;</button></div>
