@@ -304,44 +304,27 @@ overflow: hidden;
         <div id="author">اثر: مرتضی برخورداری</div>
     </div>
 
-    <!-- نوار متحرک اعلانات الموت -->
-    <div class="yalda-ticker">
-      <div class="yalda-text">
-        ✨ هم‌ولایتی عزیز! هر واژه‌ای که می‌دانی و در این لغت‌نامه نیست را همین الان بفرست تا با نام خودت و نام روستایت ثبت شود 📖
-      </div>
+        <!-- پیام الموت -->
+    <div class="notice-box">
+      ✨ هم‌ولایتی عزیز! هر واژه‌ای که می‌دانی و در این لغت‌نامه نیست را بفرست تا با نام خودت و نام روستایت ثبت شود. ✨
     </div>
 
     <style>
-    .yalda-ticker {
-      width: 100%;
-      overflow: hidden;
-      white-space: nowrap;
-      background: #e8f5e9;
-      border-top: 1.5px solid #a5d6a7;
-      border-bottom: 1.5px solid #a5d6a7;
-      padding: 8px 0;
-      margin: 10px 0;
-    }
-    .yalda-text {
-      display: inline-block;
-      white-space: nowrap;
-      padding-right: 100%;
-      animation: move-text 16s linear infinite;
-      font-size: 14.5px;
-      font-weight: bold;
-      color: #1b5e20;
-    }
-    .yalda-ticker:hover .yalda-text {
-      animation-play-state: paused;
-    }
-    @keyframes move-text {
-      0% {
-        transform: translate3d(0, 0, 0);
+      .notice-box {
+        width: calc(100% - 32px);
+        margin: 10px auto 16px auto;
+        padding: 12px 14px;
+        box-sizing: border-box;
+        text-align: center;
+        background: #e8f5e9;
+        border: 1.5px solid #81c784;
+        border-radius: 14px;
+        color: #1b5e20;
+        font-size: 14px;
+        font-weight: bold;
+        line-height: 1.7;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
       }
-      100% {
-        transform: translate3d(-100%, 0, 0);
-      }
-    }
     </style>
     <div class="random-card-wrapper">
         <div class="random-card-title">
