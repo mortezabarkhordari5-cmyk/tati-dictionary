@@ -299,41 +299,50 @@ overflow: hidden;
     <div id="splash-screen">
     <img src="Zamene.png" alt="بنر لغت‌نامه تاتی الموتی">
 </div>
-    <div class="site-head">
+        <div class="site-head">
         <h1>لغت‌نامه تاتی الموتی</h1>
         <div id="author">اثر: مرتضی برخورداری</div>
     </div>
+
+    <!-- نوار متحرک اعلانات الموت -->
     <div class="yalda-ticker">
-  <div class="yalda-text">
-««هم‌ولایتی عزیز! هر واژه‌ای که می‌دانی و در این لغت‌نامه نیست را همین الان بفرست تا با نام خودت و نام روستایت در تاریخ فرهنگ الموت جاودانه شود.»«هم‌ولایتی عزیز! هر واژه‌ای که می‌دانی و در این لغت‌نامه نیست را همین الان بفرست تا با نام خودت و نام روستایت در تاریخ فرهنگ الموت جاودانه شود.»
-  </div>
-</div>
-<style>
-.yalda-ticker {
-  width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  box-sizing: border-box;
-  margin: 10px 0;
-}
-.yalda-text {
-  display: inline-block;
-  white-space: nowrap;
-  animation: move-text 13s linear infinite;
-  font-size: 15px;
-  font-weight: bold;
-  color: #1f5c46;
-}
-@keyframes move-text {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100vw);
-  }
-}
-</style>
-</div>
+      <div class="yalda-text">
+        ✨ هم‌ولایتی عزیز! هر واژه‌ای که می‌دانی و در این لغت‌نامه نیست را همین الان بفرست تا با نام خودت و نام روستایت ثبت شود 📖
+      </div>
+    </div>
+
+    <style>
+    .yalda-ticker {
+      width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      background: #e8f5e9;
+      border-top: 1.5px solid #a5d6a7;
+      border-bottom: 1.5px solid #a5d6a7;
+      padding: 8px 0;
+      margin: 10px 0;
+    }
+    .yalda-text {
+      display: inline-block;
+      white-space: nowrap;
+      padding-right: 100%;
+      animation: move-text 16s linear infinite;
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #1b5e20;
+    }
+    .yalda-ticker:hover .yalda-text {
+      animation-play-state: paused;
+    }
+    @keyframes move-text {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-100%, 0, 0);
+      }
+    }
+    </style>
     <div class="random-card-wrapper">
         <div class="random-card-title">
             <span>✨ واژه روز الموت</span>
