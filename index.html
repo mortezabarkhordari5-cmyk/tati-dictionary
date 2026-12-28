@@ -299,33 +299,41 @@ overflow: hidden;
     <div id="splash-screen">
     <img src="Zamene.png" alt="بنر لغت‌نامه تاتی الموتی">
 </div>
-        <div class="site-head">
+    <div class="site-head">
         <h1>لغت‌نامه تاتی الموتی</h1>
         <div id="author">اثر: مرتضی برخورداری</div>
     </div>
-
-        <!-- پیام الموت -->
-    <div class="notice-box">
-      ✨ هم‌ولایتی عزیز! هر واژه‌ای که می‌دانی و در این لغت‌نامه نیست را بفرست تا با نام خودت و نام روستایت ثبت شود. ✨
-    </div>
-
-    <style>
-      .notice-box {
-        width: calc(100% - 32px);
-        margin: 10px auto 16px auto;
-        padding: 12px 14px;
-        box-sizing: border-box;
-        text-align: center;
-        background: #e8f5e9;
-        border: 1.5px solid #81c784;
-        border-radius: 14px;
-        color: #1b5e20;
-        font-size: 14px;
-        font-weight: bold;
-        line-height: 1.7;
-        box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-      }
-    </style>
+    <div class="yalda-ticker">
+  <div class="yalda-text">
+««هم‌ولایتی عزیز! هر واژه‌ای که می‌دانی و در این لغت‌نامه نیست را همین الان بفرست تا با نام خودت و نام روستایت در تاریخ فرهنگ الموت جاودانه شود.»«هم‌ولایتی عزیز! هر واژه‌ای که می‌دانی و در این لغت‌نامه نیست را همین الان بفرست تا با نام خودت و نام روستایت در تاریخ فرهنگ الموت جاودانه شود.»
+  </div>
+</div>
+<style>
+.yalda-ticker {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  margin: 10px 0;
+}
+.yalda-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: move-text 13s linear infinite;
+  font-size: 15px;
+  font-weight: bold;
+  color: #1f5c46;
+}
+@keyframes move-text {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100vw);
+  }
+}
+</style>
+</div>
     <div class="random-card-wrapper">
         <div class="random-card-title">
             <span>✨ واژه روز الموت</span>
