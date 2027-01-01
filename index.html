@@ -367,7 +367,6 @@ overflow: hidden;
         <button id="suggestBtn" class="btn-float"><span>➕</span> پیشنهاد واژه و ارسال عکس</button>
         <button id="moreBtn" class="btn-float"><span>📚</span> الموت‌شناسی</button>
         <button id="albumBtn" class="btn-float"><span>📸</span> آلبوم الموت</button>
-              <button onclick="openAttractionsModal()" class="btn-float" style="background: linear-gradient(135deg, #2d6a4f, #1b4332);"><span>🏞️</span>دیدنی‌های الموت</button>
     </div>
     <div class="seo-footer">
         <p>مرجع تخصصی لغت‌نامه تاتی الموت | گردآوری اصطلاحات و گویش‌های اصیل منطقه الموت</p>
@@ -465,38 +464,8 @@ overflow: hidden;
             <div id="village-detail-content"></div>
         </div>
     </div>
-    <!-- پنجره دیدنی‌های الموت -->
-    <div id="attractionsModal" style="display:none; position:fixed; inset:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:99999; justify-content:center; align-items:center; padding:15px; box-sizing:border-box;">
-  <div style="background:#fff; width:100%; max-width:500px; max-height:85vh; border-radius:16px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.3); direction:rtl; font-family:inherit;">
-    
-    <div style="background:#2d6a4f; color:#fff; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0; font-size:16px; color:#fff;">🏞️ دیدنی‌های الموت</h3>
-      <button onclick="closeAttractionsModal()" style="background:none; border:none; color:#fff; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
-    </div>
-
-    <div id="attractionSearchBox" style="padding:10px 15px; border-bottom:1px solid #eee; background:#f9f9f9;">
-      <input type="text" id="attractionSearch" oninput="filterAttractions()" placeholder="جستجوی جاذبه، قلعه، دریاچه یا روستا..." style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; font-family:inherit; outline:none;">
-    </div>
-
-    <div id="attractionsList" style="flex:1; overflow-y:auto; padding:12px 15px;"></div>
-
-    <div id="attractionDetail" style="display:none; padding:16px; background:#fff; overflow-y:auto;">
-      <h3 id="detailTitle" style="margin-top:0; color:#1b4332; font-size:18px;"></h3>
-      <div id="detailMeta" style="font-size:12px; color:#666; margin-bottom:10px;"></div>
-      <p id="detailDesc" style="font-size:14px; line-height:1.8; color:#333; text-align:justify; background:#f4f9f4; padding:10px; border-radius:8px; border-right:4px solid #2d6a4f;"></p>
-      
-      <div style="display:flex; gap:10px; margin-top:15px;">
-        <a id="detailWiki" href="#" target="_blank" style="flex:1; text-align:center; background:#1976d2; color:#fff; padding:10px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:bold;">📖 صفحه ویکی‌پدیا</a>
-        <a id="detailMap" href="#" target="_blank" style="flex:1; text-align:center; background:#2e7d32; color:#fff; padding:10px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:bold;">🗺️ مشاهده در نقشه</a>
-      </div>
-      <button onclick="backToAttractionList()" style="width:100%; margin-top:12px; background:#eee; border:none; padding:9px; border-radius:8px; cursor:pointer; font-family:inherit; font-weight:bold; color:#444;">⬅️ بازگشت به فهرست</button>
-    </div>
-
-  </div>
-</div>
     <script src="data.js?v=5"></script>
     <script src="places.js?v=5"></script>
-    <script src="attractions.js?v=1"></script>
     <script>
         const tableBody = document.getElementById('table-body');
         const searchInput = document.getElementById('search-input');
@@ -1027,75 +996,6 @@ overflow: hidden;
         if (closeAlbumModal) closeAlbumModal.addEventListener("click", closeAlbum);
         if (albumOverlay) albumOverlay.addEventListener("click", closeAlbum);
     });
-          </script>
-    <!-- لود کردن دیتای جاذبه‌ها قبل از استفاده در توابع -->
-    <script src="attractions.js?v=2"></script>
-    <script>
-function openAttractionsModal() {
-  const modal = document.getElementById('attractionsModal');
-  if (modal) {
-    modal.style.display = 'flex';
-          backToAttractionList();
-      renderAttractions(typeof attractionsData !== 'undefined' ? attractionsData : []);
-    }
-
-function closeAttractionsModal() {
-  const modal = document.getElementById('attractionsModal');
-  if (modal) modal.style.display = 'none';
-}
-
-function renderAttractions(list) {
-  const container = document.getElementById('attractionsList');
-  if (!container) return;
-  container.innerHTML = '';
-  
-  if (!list || list.length === 0) {
-    container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">موردی یافت نشد.</p>';
-    return;
-  }
-
-  list.forEach(item => {
-    const card = document.createElement('div');
-    card.style = "padding:12px; margin-bottom:10px; border:1px solid #e0e0e0; border-radius:10px; cursor:pointer; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,0.04); text-align:right;";
-    card.onclick = () => showAttractionDetail(item);
-    card.innerHTML = `
-      <div style="font-weight:bold; color:#1b4332; font-size:15px;">${item.name}</div>
-      <div style="font-size:12px; color:#666; margin-top:4px;">دسته: <span style="color:#d97706; font-weight:bold;">${item.category}</span> | موقعیت: ${item.location} (${item.region === 'شرقی' ? 'الموت شرقی' : 'الموت غربی'})</div>
-    `;
-    container.appendChild(card);
-  });
-}
-
-function filterAttractions() {
-  const query = (document.getElementById('attractionSearch').value || '').trim().toLowerCase();
-  if (typeof attractionsData === 'undefined') return;
-const filtered = attractionsData.filter(item => 
-    (item.name && item.name.toLowerCase().includes(query)) || 
-    (item.location && item.location.toLowerCase().includes(query)) ||
-    (item.category && item.category.toLowerCase().includes(query)) ||
-    (item.description && item.description.toLowerCase().includes(query))
-  );
-  renderAttractions(filtered);
-}
-
-function showAttractionDetail(item) {
-  document.getElementById('attractionsList').style.display = 'none';
-  document.getElementById('attractionSearchBox').style.display = 'none';
-  
-  const detailBox = document.getElementById('attractionDetail');
-  detailBox.style.display = 'block';
-  
-  document.getElementById('detailTitle').innerText = item.name;
-  document.getElementById('detailMeta').innerText = `دسته: ${item.category} | بخش: الموت ${item.region} | موقعیت: ${item.location}`;
-  document.getElementById('detailDesc').innerText = item.description;
-  document.getElementById('detailWiki').href = item.wiki;
-  document.getElementById('detailMap').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
-    
-function backToAttractionList() {
-  document.getElementById('attractionsList').style.display = 'block';
-  document.getElementById('attractionSearchBox').style.display = 'block';
-  document.getElementById('attractionDetail').style.display = 'none';
-}
 </script>
 </body>
 </html>
