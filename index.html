@@ -1027,10 +1027,10 @@ overflow: hidden;
         if (closeAlbumModal) closeAlbumModal.addEventListener("click", closeAlbum);
         if (albumOverlay) albumOverlay.addEventListener("click", closeAlbum);
     });
-      </script>
-<script src="attractions.js?v=2"></script>
-</body>
-      // --- بخش دیدنی‌های الموت ---
+          </script>
+    <!-- لود کردن دیتای جاذبه‌ها قبل از استفاده در توابع -->
+    <script src="attractions.js?v=2"></script>
+    <script>
 function openAttractionsModal() {
   const modal = document.getElementById('attractionsModal');
   if (modal) {
