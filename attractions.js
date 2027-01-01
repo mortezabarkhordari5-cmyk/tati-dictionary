@@ -1,227 +1,234 @@
-const alamutAttractions = [
+const attractionsData = [
+  // --- قلعه‌ها و آثار تاریخی ---
   {
-    name: "قلعه الموت (دژ حسن صباح)",
+    name: "قلعه حسن صباح (دژ الموت)",
     category: "تاریخی",
     region: "شرقی",
-    location: "نزدیک روستای گازرخان",
-    description: "دژی تاریخی در منطقه الموت که به نام حسن صباح و تاریخ اسماعیلیان شناخته می‌شود.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("قلعه الموت"),
-    mapQuery: "قلعه الموت گازرخان قزوین"
+    location: "الموت شرقی، روستای گازرخان",
+    description: "مشهورترین و استوارترین دژ اسماعیلیان الموت بر فراز صخره‌ای به ارتفاع بیش از ۲۱۰۰ متر با چشم‌اندازی شگفت‌انگیز.",
+    wiki: "https://fa.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D9%87_%D8%A7%D9%84%D9%85%D9%88%D8%AA",
+    mapQuery: "Alamut+Castle,+Gazor+Khan"
   },
   {
-    name: "قلعه لمبسر",
+    name: "قلعه لمبسر (لمه‌سر)",
     category: "تاریخی",
     region: "غربی",
-    location: "نزدیک رازمیان",
-    description: "یکی از دژهای تاریخی شناخته‌شده منطقه الموت غربی.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("قلعه لمبسر"),
-    mapQuery: "قلعه لمبسر رازمیان قزوین"
+    location: "الموت غربی، ۳ کیلومتری شمال شرقی رازمیان",
+    description: "بزرگ‌ترین و مستحکم‌ترین قلعه سنگی اسماعیلیان در منطقه، با سیستم آبرسانی، مخازن غلات و دیوارهای سنگی باشکوه.",
+    wiki: "https://fa.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D9%87_%D9%84%D9%85%D8%A8%D8%B3%D8%B1",
+    mapQuery: "Lambasar+Castle,+Razmian"
+  },
+  {
+    name: "قلعه شیرکوه (قلعه بیدلان)",
+    category: "تاریخی",
+    region: "غربی",
+    location: "الموت غربی، محل تلاقی رودهای شاهرود و طالقان‌رود",
+    description: "دژی استراتژیک در نزدیکی روستای شیرکوه و باغستان که اشراف کامل به گذرگاه‌های باستانی الموت داشته است.",
+    wiki: "https://fa.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D9%87_%D8%B4%DB%8C%D8%B1%DA%A9%D9%88%D9%87",
+    mapQuery: "Shir+Kuh+Castle+Qazvin"
   },
   {
     name: "قلعه نویزرشاه",
     category: "تاریخی",
     region: "شرقی",
-    location: "منطقه الموت",
-    description: "از دژهای تاریخی کوهستانی الموت؛ موقعیت دقیق و مسیر دسترسی را پیش از سفر بررسی کنید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("قلعه نویزرشاه"),
-    mapQuery: "قلعه نویزرشاه الموت"
-  },
-  {
-    name: "قلعه شیرکوه",
-    category: "تاریخی",
-    region: "غربی",
-    location: "منطقه الموت غربی",
-    description: "دژی تاریخی در محدوده الموت غربی؛ برای بازدید، مسیر و امکان دسترسی را از منابع محلی بررسی کنید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("قلعه شیرکوه الموت"),
-    mapQuery: "قلعه شیرکوه الموت قزوین"
-  },
-  {
-    name: "کاروانسرای پیچه‌بن",
-    category: "تاریخی",
-    region: "شرقی",
-    location: "گردنه پیچه‌بن",
-    description: "بنایی تاریخی در مسیر کوهستانی پیچه‌بن؛ شرایط راه و دسترسی فصلی را پیش از حرکت بررسی کنید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("کاروانسرای پیچه‌بن"),
-    mapQuery: "کاروانسرای پیچه‌بن"
+    location: "الموت شرقی، ارتفاعات روستای گرمارود",
+    description: "دژی کوهستانی با پرتگاه‌های صعب‌العبور که دیده‌بان گذرگاه تاریخی قزوین به مازندران و شهسوار بوده است.",
+    wiki: "https://fa.wikipedia.org/wiki/%D9%82%D9%84%D8%B9%D9%87_%D9%86%D9%88%DB%8C%D8%B2%D8%B1%D8%B4%D8%A7%D9%87",
+    mapQuery: "Garmarud+Castle,+Qazvin"
   },
   {
     name: "میمون‌دژ",
     category: "تاریخی",
     region: "شرقی",
-    location: "منطقه الموت",
-    description: "از دژهای تاریخی الموت که نام آن در روایت‌های مربوط به تاریخ اسماعیلیان آمده است.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("میمون دژ"),
-    mapQuery: "میمون دژ الموت"
+    location: "الموت شرقی، نزدیکی روستای شمس‌کلایه",
+    description: "قلعه‌ای مرموز کنده شده درون صخره‌های عمودی، محل آخرین مقاومت رکن‌الدین خورشاه در برابر هولاکوخان مغول.",
+    wiki: "https://fa.wikipedia.org/wiki/%D9%85%DB%8C%D9%85%D9%88%D9%86%E2%80%8C%D8%AF%DA%98",
+    mapQuery: "Maymun+Diz+Castle"
   },
+  {
+    name: "کاروانسرای پیچه‌بن",
+    category: "تاریخی",
+    region: "شرقی",
+    location: "الموت شرقی، گردنه سلجوقی و قاجاری پیچه‌بن",
+    description: "کاروانسرای سنگی در مرز کوهستانی الموت و مازندران، بر سر راه کهن مالرو قزوین به تنکابن.",
+    wiki: "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D8%B1%D9%88%D8%A7%D9%86%D8%B3%D8%B1%D8%A7%DB%8C_%D9%BE%DB%8C%DA%86%D9%87%E2%80%8C%D8%A8%D9%86",
+    mapQuery: "Piche+Bon+Caravanserai"
+  },
+
+  // --- طبیعت و دریاچه‌ها ---
   {
     name: "دریاچه اوان",
-    category: "طبیعی",
+    category: "طبیعت",
     region: "شرقی",
-    location: "نزدیک روستاهای اوان و زرآباد",
-    description: "دریاچه‌ای کوهستانی و از شناخته‌شده‌ترین جاذبه‌های طبیعی الموت.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("دریاچه اوان"),
-    mapQuery: "دریاچه اوان قزوین"
+    location: "الموت شرقی، حوالی روستاهای اوان، وربن و زواردشت",
+    description: "نگین فیروزه‌ای البرز با آب شیرین و مساحت بیش از ۷۰ هزار مترمربع، جوشیده از چشمه‌های کف دریاچه.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%AF%D8%B1%DB%8C%D8%A7%DA%86%D9%87_%D8%A7%D9%88%D8%A7%D9%86",
+    mapQuery: "Evan+Lake,+Qazvin"
   },
   {
-    name: "دره و صخره‌های اندج",
-    category: "طبیعی",
-    region: "شرقی",
-    location: "نزدیک روستای اندج",
-    description: "محدوده‌ای کوهستانی با چشم‌اندازهای طبیعی و صخره‌ای در نزدیکی روستای اندج.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("اندج الموت"),
-    mapQuery: "دره اندج الموت"
-  },
-  {
-    name: "دره نینه‌رود",
-    category: "طبیعی",
+    name: "دریاچه دریابک",
+    category: "طبیعت",
     region: "غربی",
-    location: "الموت غربی",
-    description: "دره‌ای طبیعی در منطقه الموت غربی؛ وضعیت مسیر و دسترسی را پیش از سفر بررسی کنید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("نینه رود الموت"),
-    mapQuery: "دره نینه رود الموت قزوین"
+    location: "الموت غربی، مسیر زرآباد به پرچکوه",
+    description: "دریاچه‌ای طبیعی و بکر در دل کوهستان الموت غربی، دارای پوشش نیلوفر و چشم‌انداز پاییزی فوق‌العاده.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%AF%D8%B1%DB%8C%D8%A7%D8%A8%DA%A9",
+    mapQuery: "Daryabak+Lake+Qazvin"
   },
   {
-    name: "قله سیالان",
-    category: "طبیعی",
+    name: "آبشار پیچه‌بن",
+    category: "طبیعت",
     region: "شرقی",
-    location: "مسیر کوهستانی الموت به سمت تنکابن",
-    description: "قله‌ای مرتفع در البرز؛ صعود به آن نیازمند آمادگی، تجهیزات و بررسی شرایط هواست.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("قله سیالان"),
-    mapQuery: "قله سیالان"
+    location: "الموت شرقی، بالاتر از گرمارود، دشت پیچه‌بن",
+    description: "آبشاری خروشان و پرطراوت در دل کوه‌های البرز با چمنزارهای خنک و چشمه‌های طبیعی.",
+    wiki: "https://fa.wikipedia.org/wiki/%D9%BE%DB%8C%DA%86%D9%87%E2%80%8C%D8%A8%D9%86",
+    mapQuery: "Piche+Bon+Waterfall"
   },
   {
-    name: "غار حاجت‌خانه شمس‌کلایه",
-    category: "غار و آثار تاریخی",
+    name: "آبشار اوان‌دره (زواردشت)",
+    category: "طبیعت",
     region: "شرقی",
-    location: "محدوده شمس‌کلایه",
-    description: "غاری که با نام حاجت‌خانه شناخته می‌شود؛ موقعیت و امکان بازدید را از اهالی منطقه جویا شوید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("غار حاجت خانه شمس کلایه"),
-    mapQuery: "غار حاجت خانه شمس کلایه الموت"
+    location: "الموت شرقی، دره‌های زواردشت در مسیر اوان",
+    description: "طبیعتی پرآب و صخره‌ای در دره‌های منتهی به دریاچه اوان با نسیم خنک تابستانی.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%B2%D9%88%D8%A7%D8%B1%D8%AF%D8%B4%D8%AA",
+    mapQuery: "Zavardasht,+Qazvin"
   },
   {
-    name: "غار ولی (گوشه‌سر)",
-    category: "طبیعی",
-    region: "شرقی",
-    location: "محدوده گشنه‌رود",
-    description: "غاری در منطقه الموت؛ پیش از بازدید، موقعیت دقیق و ایمنی مسیر را بررسی کنید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("غار ولی الموت"),
-    mapQuery: "غار ولی الموت گشنه رود"
-  },
-  {
-    name: "چشمه آب‌گرم لترتله",
-    category: "چشمه",
-    region: "شرقی",
-    location: "محدوده گرمارود",
-    description: "چشمه‌ای که با نام آب‌گرم لترتله شناخته می‌شود؛ اطلاعات دسترسی و وضعیت آن نیازمند بررسی محلی است.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("چشمه آبگرم لترتله الموت"),
-    mapQuery: "چشمه آبگرم لترتله گرمارود"
-  },
-  {
-    name: "دره و چشمه خارود",
-    category: "طبیعی",
+    name: "غار حاجت‌خانه سیردان",
+    category: "طبیعت",
     region: "غربی",
-    location: "الموت غربی",
-    description: "محدوده‌ای طبیعی در الموت غربی؛ نام و موقعیت دقیق را پیش از انتشار با منبع محلی تطبیق دهید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("خارود الموت"),
-    mapQuery: "خارود الموت قزوین"
+    location: "طارم سفلی و حاشیه الموت غربی، نزدیکی سیردان",
+    description: "غاری با مناظر چشمگیر طبیعی و تقدس بومی که دارای نقاشی‌ها و حفره‌های طبیعی زیباست.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%B3%DB%8C%D8%B1%D8%AF%D8%A7%D9%86",
+    mapQuery: "Sirdan,+Qazvin"
   },
   {
-    name: "آبشار گرمارود",
-    category: "آبشار",
+    name: "صخره‌های اندج (دره اندج)",
+    category: "طبیعت",
     region: "شرقی",
-    location: "محدوده روستای گرمارود",
-    description: "آبشاری در محدوده گرمارود؛ میزان آب و دسترسی ممکن است با فصل تغییر کند.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("آبشار گرمارود الموت"),
-    mapQuery: "آبشار گرمارود الموت"
+    location: "الموت شرقی، روستای تاریخی اندج",
+    description: "دره‌ای خارق‌العاده با صخره‌های سرخ‌رنگ فرسایشی شبیه به مجسمه‌ها و غارهای کوچک طبیعی صخره‌نوردی.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%A7%D9%86%D8%AF%D8%AC",
+    mapQuery: "Andej,+Qazvin"
+  },
+
+  // --- روستاهای هدف گردشگری ---
+  {
+    name: "روستای تاریخی و پلکانی آتان",
+    category: "روستا",
+    region: "شرقی",
+    location: "الموت شرقی، دهستان زوارک",
+    description: "روستایی با معماری شگفت‌انگیز پلکانی (بام هر خانه حیاط خانه بالاتر) و بافت کاهگلی سنتی و گویش اصیل تاتی.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%A2%D8%AA%D8%A7%D9%86_(%D9%82%D8%B2%D9%88%DB%8C%D9%86)",
+    mapQuery: "Atan,+Qazvin+Province"
   },
   {
-    name: "آبشار اوان",
-    category: "آبشار",
+    name: "روستای صخره‌ای اندج",
+    category: "روستا",
     region: "شرقی",
-    location: "محدوده دریاچه اوان",
-    description: "این عنوان را پیش از ثبت در برنامه با منبع محلی بررسی کنید؛ وجود و موقعیت دقیق آن قطعی نیست.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("آبشار اوان الموت"),
-    mapQuery: "آبشار اوان الموت"
+    location: "الموت شرقی، دره رودخانه اندج",
+    description: "روستایی با باغ‌های فراوان گردو و گیلاس، محصور میان صخره‌های عظیم قرمز‌رنگ و چشمه‌سارهای زلال.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%A7%D9%86%D8%AF%D8%AC",
+    mapQuery: "Andej,+Qazvin"
+  },
+  {
+    name: "روستای زرآباد و درخت خونبار",
+    category: "روستا",
+    region: "شرقی",
+    location: "الموت شرقی، نزدیک دریاچه اوان",
+    description: "روستایی خوش آب و هوا که بقعه امامزاده علی‌اصغر و چنار کهنسال معروف به «درخت خونبار زرآباد» در آن قرار دارد.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%B2%D8%B1%D8%A2%D8%A8%D8%A7%D8%AF_(%D9%82%D8%B2%D9%88%DB%8C%D9%86)",
+    mapQuery: "Zarabad,+Qazvin+Province"
+  },
+  {
+    name: "روستای گرمارود سینا",
+    category: "روستا",
+    region: "شرقی",
+    location: "الموت شرقی، پایانه دره الموت به سمت مازندران",
+    description: "روستایی بن‌بست و تاریخی با آبشارهای بلند، دیواره‌های صخره‌ای سترگ و بافت روستایی کهن و بااصالت تاتی.",
+    wiki: "https://fa.wikipedia.org/wiki/%DA%AF%D8%B1%D9%85%D8%A7%D8%B1%D9%88%D8%AF_%D8%B3%DB%8C%D9%86%D8%A7",
+    mapQuery: "Garmarud-e+Sina,+Qazvin"
   },
   {
     name: "روستای گازرخان",
     category: "روستا",
     region: "شرقی",
-    location: "نزدیک قلعه الموت",
-    description: "روستایی در نزدیکی قلعه الموت و از نقاط شناخته‌شده گردشگری منطقه.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("گازرخان"),
-    mapQuery: "روستای گازرخان قزوین"
+    location: "پایین‌دست دژ حسن صباح",
+    description: "روستای پایلوت گردشگری منطقه، مرکز اصلی باغ‌های گیلاس و زردآلوی الموت با مهمان‌پذیرهای متعدد بوم‌گردی.",
+    wiki: "https://fa.wikipedia.org/wiki/%DA%AF%D8%A7%D8%B2%D8%B1%D8%AE%D8%A7%D9%84",
+    mapQuery: "Gazor+Khan,+Qazvin"
   },
   {
-    name: "روستای هیر",
+    name: "روستای کلایه (دره الموت)",
+    category: "روستا",
+    region: "شرقی",
+    location: "الموت شرقی، نزدیک قلعه نویزرشاه",
+    description: "روستایی با درخت چنار کهنسال چندهزار ساله و بافت متراکم و پلکانی در دامنه سرسبز کوهستان.",
+    wiki: "https://fa.wikipedia.org/wiki/%DA%A9%D9%84%D8%A7%DB%8C%D9%87_(%D9%82%D8%B2%D9%88%DB%8C%D9%86)",
+    mapQuery: "Kelayeh,+Qazvin+Province"
+  },
+  {
+    name: "روستای هیر (سرزمین زغال اخته)",
     category: "روستا",
     region: "غربی",
-    location: "الموت غربی",
-    description: "روستایی در الموت غربی که به باغ‌ها و محصولات محلی منطقه شناخته می‌شود.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("هیر قزوین"),
-    mapQuery: "روستای هیر قزوین الموت"
+    location: "الموت غربی، دهستان رودبار غربی",
+    description: "بزرگ‌ترین تولیدکننده زغال اخته ایران، دارای غار دیدنی لوله‌دل، رودخانه نینه‌رود و باغات پرمحصول.",
+    wiki: "https://fa.wikipedia.org/wiki/%D9%87%DB%8C%D8%B1_(%D9%82%D8%B2%D9%88%DB%8C%D9%86)",
+    mapQuery: "Hir,+Qazvin+Province"
   },
   {
-    name: "روستای زرآباد و چنار کهنسال",
-    category: "روستا و میراث طبیعی",
-    region: "شرقی",
-    location: "نزدیک دریاچه اوان",
-    description: "روستای زرآباد در نزدیکی دریاچه اوان قرار دارد و به چنار کهنسال آن شناخته می‌شود.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("چنار خونبار زرآباد"),
-    mapQuery: "روستای زرآباد قزوین"
-  },
-  {
-    name: "روستای گرمارود",
+    name: "روستای سنبل‌آباد",
     category: "روستا",
     region: "شرقی",
-    location: "الموت شرقی",
-    description: "روستایی کوهستانی در منطقه الموت شرقی.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("گرمارود الموت"),
-    mapQuery: "روستای گرمارود الموت قزوین"
+    location: "الموت شرقی، منطقه بالارو بار",
+    description: "روستایی کوهستانی و دنج با مزارع و شالیزارهای زیبا و باغ‌های فندق و گردو با مردمانی خونگرم و تات‌زبان.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%B3%D9%86%D8%A8%D9%84%E2%80%8C%D8%A2%D8%A8%D8%A7%D8%AF_(%D9%82%D8%B2%D9%88%DB%8C%D9%86)",
+    mapQuery: "Sonbolabad,+Qazvin"
   },
   {
-    name: "روستاهای میلک و دینه‌کوه",
+    name: "روستای یوج",
     category: "روستا",
     region: "شرقی",
-    location: "الموت شرقی",
-    description: "دو روستا در منطقه الموت؛ برای جزئیات هر روستا می‌توانید اطلاعات محلی را جداگانه اضافه کنید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("روستای میلک دینه کوه الموت"),
-    mapQuery: "روستاهای میلک و دینه کوه الموت"
+    location: "الموت شرقی، مرز البرز و مازندران",
+    description: "یکی از دورافتاده‌ترین و دست‌نخورده‌ترین روستاهای دره الموت با معماری چوبی و سنتی کهن.",
+    wiki: "https://fa.wikipedia.org/wiki/%DB%8C%D9%88%D8%AC",
+    mapQuery: "Yuj,+Qazvin+Province"
   },
-  {
-    name: "روستای آتان",
-    category: "روستا",
-    region: "شرقی",
-    location: "الموت شرقی",
-    description: "روستایی کوهستانی در الموت که به بافت پلکانی آن اشاره می‌شود.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("آتان الموت"),
-    mapQuery: "روستای آتان الموت قزوین"
-  },
+
+  // --- اماکن زیارتی و تاریخی ---
   {
     name: "امامزاده علی‌اصغر زرآباد",
-    category: "زیارتی و تاریخی",
+    category: "زیارتی",
     region: "شرقی",
-    location: "روستای زرآباد",
-    description: "زیارتگاهی در روستای زرآباد؛ جزئیات تاریخی را بهتر است با منبع محلی تکمیل کنید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("امامزاده علی اصغر زرآباد"),
-    mapQuery: "امامزاده علی اصغر زرآباد قزوین"
+    location: "الموت شرقی، روستای زرآباد",
+    description: "بقعه متبرک از نوادگان امام موسی کاظم (ع) در کنار درخت مشهور چنار خونبار که هر ساله در عاشورا پذیرای هزاران زائر است.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%B2%D8%B1%D8%A2%D8%A8%D8%A7%D8%AF_(%D9%82%D8%B2%D9%88%DB%8C%D9%86)",
+    mapQuery: "Imamzadeh+Ali+Asghar,+Zarabad"
   },
   {
-    name: "امامزاده سپهسالار",
-    category: "زیارتی و تاریخی",
+    name: "امامزاده سپه‌سالار (خشکه چال)",
+    category: "زیارتی",
     region: "شرقی",
-    location: "محدوده خشچال",
-    description: "زیارتگاهی در منطقه الموت؛ محل دقیق و مسیر دسترسی را پیش از سفر بررسی کنید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("امامزاده سپهسالار الموت"),
-    mapQuery: "امامزاده سپهسالار خشچال الموت"
+    location: "الموت شرقی، روستای خشکه چال",
+    description: "امامزاده‌ای در ارتفاعات صخره‌ای و دامنه‌های بکر با چشم‌انداز دشت و دره‌های دیدنی الموت.",
+    wiki: "https://fa.wikipedia.org/wiki/%D8%AE%D8%B4%DA%A9%D9%87%E2%80%8C%DA%86%D8%A7%D9%84",
+    mapQuery: "Kheshkeh+Chal,+Qazvin"
   },
   {
-    name: "امامزاده هاشم و هارون",
-    category: "زیارتی و تاریخی",
+    name: "امامزاده اسماعیل فلار",
+    category: "زیارتی",
     region: "غربی",
-    location: "الموت غربی",
-    description: "زیارتگاهی در الموت غربی؛ برای ثبت نشانی دقیق، اطلاعات محلی را بررسی کنید.",
-    wiki: "https://fa.wikipedia.org/w/index.php?search=" + encodeURIComponent("امامزاده هاشم و هارون الموت"),
-    mapQuery: "امامزاده هاشم و هارون الموت غربی"
+    location: "الموت غربی، روستای فلار",
+    description: "بقعه‌ای زیارتی و کهن با درختان توت قدیمی و فضایی باصفا و چشم‌انداز رودخانه‌های الموت غربی.",
+    wiki: "https://fa.wikipedia.org/wiki/%D9%81%D9%84%D8%A7%D8%B1",
+    mapQuery: "Falar,+Qazvin+Province"
+  },
+  {
+    name: "امامزاده هاشم و یحیی ورکه رود",
+    category: "زیارتی",
+    region: "شرقی",
+    location: "الموت شرقی، روستای ورکه‌رود",
+    description: "زیارتگاهی سنتی با معماری گلی و چوبی اصیل الموتی، مورد احترام عمیق مردم منطقه.",
+    wiki: "https://fa.wikipedia.org/wiki/%D9%88%D8%B1%DA%A9%D9%87%E2%80%8C%D8%B1%D9%88%D8%AF",
+    mapQuery: "Varkeh+Rud,+Qazvin"
   }
 ];
