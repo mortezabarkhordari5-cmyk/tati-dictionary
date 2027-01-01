@@ -1026,6 +1026,74 @@ overflow: hidden;
         if (closeAlbumModal) closeAlbumModal.addEventListener("click", closeAlbum);
         if (albumOverlay) albumOverlay.addEventListener("click", closeAlbum);
     });
+      // --- بخش دیدنی‌های الموت ---
+function openAttractionsModal() {
+  const modal = document.getElementById('attractionsModal');
+  if (modal) {
+    modal.style.display = 'flex';
+    renderAttractions(typeof alamutAttractions !== 'undefined' ? alamutAttractions : []);
+    backToAttractionList();
+  }
+}
+
+function closeAttractionsModal() {
+  const modal = document.getElementById('attractionsModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function renderAttractions(list) {
+  const container = document.getElementById('attractionsList');
+  if (!container) return;
+  container.innerHTML = '';
+  
+  if (!list || list.length === 0) {
+    container.innerHTML = '<p style="text-align:center; color:#888; padding:20px;">موردی یافت نشد.</p>';
+    return;
+  }
+
+  list.forEach(item => {
+    const card = document.createElement('div');
+    card.style = "padding:12px; margin-bottom:10px; border:1px solid #e0e0e0; border-radius:10px; cursor:pointer; background:#fff; box-shadow:0 2px 4px rgba(0,0,0,0.04); text-align:right;";
+    card.onclick = () => showAttractionDetail(item);
+    card.innerHTML = `
+      <div style="font-weight:bold; color:#1b4332; font-size:15px;">${item.name}</div>
+      <div style="font-size:12px; color:#666; margin-top:4px;">دسته: <span style="color:#d97706; font-weight:bold;">${item.category}</span> | موقعیت: ${item.location} (${item.region === 'شرقی' ? 'الموت شرقی' : 'الموت غربی'})</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function filterAttractions() {
+  const query = (document.getElementById('attractionSearch').value || '').trim().toLowerCase();
+  if (typeof alamutAttractions === 'undefined') return;
+  const filtered = alamutAttractions.filter(item => 
+    (item.name && item.name.toLowerCase().includes(query)) || 
+    (item.location && item.location.toLowerCase().includes(query)) ||
+    (item.category && item.category.toLowerCase().includes(query)) ||
+    (item.description && item.description.toLowerCase().includes(query))
+  );
+  renderAttractions(filtered);
+}
+
+function showAttractionDetail(item) {
+  document.getElementById('attractionsList').style.display = 'none';
+  document.getElementById('attractionSearchBox').style.display = 'none';
+  
+  const detailBox = document.getElementById('attractionDetail');
+  detailBox.style.display = 'block';
+  
+  document.getElementById('detailTitle').innerText = item.name;
+  document.getElementById('detailMeta').innerText = `دسته: ${item.category} | بخش: الموت ${item.region} | موقعیت: ${item.location}`;
+  document.getElementById('detailDesc').innerText = item.description;
+  document.getElementById('detailWiki').href = item.wiki;
+  document.getElementById('detailMap').href = `https://neshan.org/maps?q=${encodeURIComponent(item.mapQuery)}`;
+}
+
+function backToAttractionList() {
+  document.getElementById('attractionsList').style.display = 'block';
+  document.getElementById('attractionSearchBox').style.display = 'block';
+  document.getElementById('attractionDetail').style.display = 'none';
+}
 </script>
 </body>
 </html>
