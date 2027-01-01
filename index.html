@@ -464,6 +464,35 @@ overflow: hidden;
             <div id="village-detail-content"></div>
         </div>
     </div>
+    <!-- پنجره دیدنی‌های الموت -->
+<div id="attractionsModal" class="custom-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:99999; justify-content:center; align-items:center; padding:15px; box-sizing:border-box;">
+  <div style="background:#fff; width:100%; max-width:500px; max-height:85vh; border-radius:16px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.3); direction:rtl; font-family:inherit;">
+    
+    <div style="background:#2d6a4f; color:#fff; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0; font-size:16px; color:#fff;">🏞️ دیدنی‌های الموت</h3>
+      <button onclick="closeAttractionsModal()" style="background:none; border:none; color:#fff; font-size:22px; cursor:pointer; line-height:1;">&times;</button>
+    </div>
+
+    <div id="attractionSearchBox" style="padding:10px 15px; border-bottom:1px solid #eee; background:#f9f9f9;">
+      <input type="text" id="attractionSearch" oninput="filterAttractions()" placeholder="جستجوی جاذبه، قلعه، دریاچه یا روستا..." style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid #ccc; box-sizing:border-box; font-family:inherit; outline:none;">
+    </div>
+
+    <div id="attractionsList" style="flex:1; overflow-y:auto; padding:12px 15px;"></div>
+
+    <div id="attractionDetail" style="display:none; padding:16px; background:#fff; overflow-y:auto;">
+      <h3 id="detailTitle" style="margin-top:0; color:#1b4332; font-size:18px;"></h3>
+      <div id="detailMeta" style="font-size:12px; color:#666; margin-bottom:10px;"></div>
+      <p id="detailDesc" style="font-size:14px; line-height:1.8; color:#333; text-align:justify; background:#f4f9f4; padding:10px; border-radius:8px; border-right:4px solid #2d6a4f;"></p>
+      
+      <div style="display:flex; gap:10px; margin-top:15px;">
+        <a id="detailWiki" href="#" target="_blank" style="flex:1; text-align:center; background:#1976d2; color:#fff; padding:10px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:bold;">📖 صفحه ویکی‌پدیا</a>
+        <a id="detailMap" href="#" target="_blank" style="flex:1; text-align:center; background:#2e7d32; color:#fff; padding:10px; border-radius:8px; text-decoration:none; font-size:13px; font-weight:bold;">🗺️ مشاهده در نقشه</a>
+      </div>
+      <button onclick="backToAttractionList()" style="width:100%; margin-top:12px; background:#eee; border:none; padding:9px; border-radius:8px; cursor:pointer; font-family:inherit; font-weight:bold; color:#444;">⬅️ بازگشت به فهرست</button>
+    </div>
+
+  </div>
+</div>
     <script src="data.js?v=5"></script>
     <script src="places.js?v=5"></script>
     <script src="attractions.js?v=1"></script>
