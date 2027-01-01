@@ -1032,10 +1032,9 @@ function openAttractionsModal() {
   const modal = document.getElementById('attractionsModal');
   if (modal) {
     modal.style.display = 'flex';
-    renderAttractions(typeof alamutAttractions !== 'undefined' ? alamutAttractions : []);
-    backToAttractionList();
-  }
-}
+          backToAttractionList();
+      renderAttractions(typeof attractionsData !== 'undefined' ? attractionsData : []);
+    }
 
 function closeAttractionsModal() {
   const modal = document.getElementById('attractionsModal');
@@ -1066,8 +1065,8 @@ function renderAttractions(list) {
 
 function filterAttractions() {
   const query = (document.getElementById('attractionSearch').value || '').trim().toLowerCase();
-  if (typeof alamutAttractions === 'undefined') return;
-  const filtered = alamutAttractions.filter(item => 
+  if (typeof attractionsData === 'undefined') return;
+const filtered = attractionsData.filter(item => 
     (item.name && item.name.toLowerCase().includes(query)) || 
     (item.location && item.location.toLowerCase().includes(query)) ||
     (item.category && item.category.toLowerCase().includes(query)) ||
@@ -1087,15 +1086,15 @@ function showAttractionDetail(item) {
   document.getElementById('detailMeta').innerText = `دسته: ${item.category} | بخش: الموت ${item.region} | موقعیت: ${item.location}`;
   document.getElementById('detailDesc').innerText = item.description;
   document.getElementById('detailWiki').href = item.wiki;
-  document.getElementById('detailMap').href = `https://neshan.org/maps?q=${encodeURIComponent(item.mapQuery)}`;
-}
-
+  document.getElementById('detailMap').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
+    
 function backToAttractionList() {
   document.getElementById('attractionsList').style.display = 'block';
   document.getElementById('attractionSearchBox').style.display = 'block';
   document.getElementById('attractionDetail').style.display = 'none';
 }
 </script>
+    <script src="attractions.js?v=2"></script>
 </body>
 </html>
  
